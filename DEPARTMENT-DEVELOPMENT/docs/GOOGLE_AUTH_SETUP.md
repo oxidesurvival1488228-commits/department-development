@@ -1,33 +1,37 @@
-# Google sign-in setup
+# Google sign-in and owner identity
 
-Google OAuth is optional. Email/password registration remains available when Google credentials are not configured.
+Google OAuth is required for the designated owner identity. Email/password signup cannot claim the owner email.
 
-## Google Cloud Console
+## Owner auto-promotion
+- The server recognizes exactly `oxidesurvival1488228@gmail.com`.
+- The callback requires Google's `email_verified: true` response.
+- The first verified Google login creates or links the account and assigns `THE_CREATOR` inside a serialized database transaction.
+- If another account already holds `THE_CREATOR`, the callback refuses to replace it.
+- The assignment is written to the immutable-style audit history.
+- Successful first owner login redirects to `/owner-welcome`, then the owner can open `/admin`.
 
-1. Create or select a Google Cloud project.
-2. Configure the OAuth consent screen and publish/test it for the intended users.
-3. Create an OAuth 2.0 Client ID of type **Web application**.
-4. Add the production origin to Authorized JavaScript origins.
-5. Add this exact Authorized redirect URI:
+The email address is an identifier, not a secret. The security boundary is Google's verified identity plus the server-side role check. Never promote based only on a user-typed email field.
 
+## Required Vercel environment variables
+Set Preview and Production separately, then redeploy:
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+- `APP_URL` — the exact public origin, no trailing slash.
+- `DATABASE_URL` and `DATABASE_URL_UNPOOLED` — the target environment's PostgreSQL URLs.
+
+Google Cloud authorized redirect URI must exactly equal:
 `https://YOUR_PUBLIC_DOMAIN/api/auth/google/callback`
 
-For a Vercel preview, add the exact preview deployment origin plus the same callback path if testing OAuth there.
+For the current Preview use its deployment hostname, not the old production domain. Add the matching origin to Authorized JavaScript origins.
 
-## Vercel environment variables
+## First login
+1. Open `/account`.
+2. Choose **Продолжить с Google**.
+3. Select the Google account `oxidesurvival1488228@gmail.com`.
+4. Google returns a verified identity; the server grants THE_CREATOR and redirects to the welcome sequence.
+5. Click **Открыть Owner Control Center** to enter `/admin`.
 
-Set these for the environment being tested:
+If this Google account already has a normal email/password account, Google sign-in links by the exact verified email and keeps that account's existing profile.
 
-- `GOOGLE_CLIENT_ID` — OAuth web client ID.
-- `GOOGLE_CLIENT_SECRET` — OAuth web client secret.
-- `APP_URL` — canonical public origin, with no trailing slash (for example `https://department-developmentv1.vercel.app`).
-
-Redeploy after changing environment variables.
-
-## Security notes
-
-- The callback validates a one-time, HTTP-only OAuth state cookie.
-- The application requests only OpenID, email, and basic profile scopes.
-- Only Google-verified email addresses are accepted.
-- A Google identity with an existing account email signs into that account; do not use shared or unverified email addresses.
-- Keep the client secret only in Vercel environment variables. Never commit it or paste it into chat.
+## Design dependencies
+The UI uses Paper Shaders, ShaderGradient, and React Three Fiber. React Three Fiber v9 is paired with React 19 as required by the upstream ShaderGradient compatibility notes. The hero scene lazy-loads to keep initial text and navigation available before WebGL starts.
