@@ -66,16 +66,14 @@ export function IdentityPanel({ initialUser = null }: { initialUser?: { username
       <button type="button" className={mode==="login"?"filter-chip active":"filter-chip"} onClick={()=>{setMode("login");setMessage("");}}>Войти</button>
       <button type="button" className={mode==="register"?"filter-chip active":"filter-chip"} onClick={()=>{setMode("register");setMessage("");}}>Создать аккаунт</button>
     </div>
-    <a className="button button-ghost google-auth-button" href="/api/auth/google/start" aria-label="Продолжить с Google"><span aria-hidden="true" className="google-g-mark">G</span> Продолжить с Google</a>
-    <div className="auth-divider"><span>или через email</span></div>
     <form onSubmit={submit} className="identity-form">
       {mode==="register" ? <>
         <label>Логин<input name="username" minLength={3} maxLength={24} pattern="[A-Za-z0-9_]+" autoComplete="username" required /></label>
         <label>Email<input name="email" type="email" autoComplete="email" required /></label>
         <label>Отображаемое имя<input name="displayName" maxLength={60} autoComplete="name" /></label>
-      </> : <label>Логин или email<input name="identifier" autoComplete="username" required /></label>}
+      </> : <label>Email<input name="identifier" type="email" autoComplete="email" required placeholder="you@example.com" /></label>}
       <label>Пароль<input name="password" type="password" minLength={12} maxLength={128} autoComplete={mode==="login"?"current-password":"new-password"} required /></label>
-      {mode==="register" && <p className="muted small">Минимум 12 символов. Используйте уникальный пароль.</p>}
+      {mode==="register" && <p className="muted small">Минимум 12 символов. Используйте уникальный пароль. Вход выполняется по email и паролю.</p>}
       <button className="button" type="submit" disabled={busy}>{busy?"Подождите…":mode==="login"?"Войти в DEPARTMENT":"Создать аккаунт"}</button>
     </form>
     {message && <p role="status" className="muted">{message}</p>}
