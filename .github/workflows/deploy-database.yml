@@ -1,10 +1,16 @@
 name: Deploy database migration
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "DEPARTMENT-DEVELOPMENT/prisma/schema.prisma"
+      - "DEPARTMENT-DEVELOPMENT/prisma/migrations/**"
+      - ".github/workflows/deploy-database.yml"
   workflow_dispatch:
     inputs:
       confirm:
-        description: "Type APPLY to apply the committed Prisma migrations to Neon"
+        description: "Type APPLY to apply committed Prisma migrations to Neon"
         required: true
         type: string
 
@@ -13,7 +19,7 @@ permissions:
 
 jobs:
   migrate:
-    if: ${{ inputs.confirm == 'APPLY' }}
+    if: ${{ github.event_name == 'push' || inputs.confirm == 'APPLY' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -26,7 +32,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
