@@ -68,6 +68,7 @@ export async function POST(request: NextRequest) {
   try { body = await request.json(); } catch {
     return NextResponse.json({ error: "Некорректный запрос." }, { status: 400 });
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ error: "Некорректный запрос." }, { status: 400 });
   const data = body as Record<string, unknown>;
   const title = typeof data.title === "string" ? data.title.trim() : "";
   const message = typeof data.body === "string" ? data.body.trim() : "";
