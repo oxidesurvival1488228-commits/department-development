@@ -17,12 +17,6 @@ export async function POST(request: NextRequest) {
   const username = typeof data.username === "string" ? data.username.trim() : "";
   const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
 
-  const reservedOwnerEmail = process.env.DEPARTMENT_OWNER_EMAIL?.trim().toLowerCase();
-  if (reservedOwnerEmail && email === reservedOwnerEmail) {
-    return NextResponse.json({
-      error: "Для защиты владельца используйте кнопку «Продолжить с Google» и выберите подтверждённый аккаунт владельца. Ввод email вручную не подтверждает владение адресом."
-    }, { status: 403 });
-  }
   const password = typeof data.password === "string" ? data.password : "";
   const displayName = typeof data.displayName === "string" ? data.displayName.trim().slice(0, 60) : null;
 
