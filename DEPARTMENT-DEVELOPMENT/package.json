@@ -22,7 +22,13 @@
     "next": "^15.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "zod": "^4.0.0"
+    "zod": "^4.0.0",
+    "@paper-design/shaders-react": "0.0.76",
+    "@react-three/fiber": "9.0.4",
+    "@shadergradient/react": "2.4.20",
+    "camera-controls": "2.9.0",
+    "three": "0.158.0",
+    "three-stdlib": "2.35.12"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.0",
@@ -33,6 +39,7 @@
     "eslint-config-next": "^15.5.0",
     "prisma": "^6.19.0",
     "typescript": "^5.9.0",
-    "vitest": "^3.0.0"
+    "vitest": "^3.0.0",
+    "@types/three": "0.158.3"
   }
 }
