@@ -10,7 +10,6 @@ export default function HeroShaderCanvas() {
       fov={45}
       lazyLoad
       threshold={0.15}
-      gl={{ powerPreference: "low-power", antialias: false, alpha: true }}
     >
       <ShaderGradient
         control="props"
