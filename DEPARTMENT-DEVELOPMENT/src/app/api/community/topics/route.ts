@@ -36,7 +36,7 @@ export async function GET() {
     const authorIds = [...new Set(topics.map((topic) => topic.authorId))];
     const authors = await prisma.user.findMany({
       where: { id: { in: authorIds } },
-      select: { id: true, username: true, displayName: true, avatarUrl: true },
+      select: { id: true, username: true, displayName: true, avatarUrl: true, roles: { select: { role: { select: { code: true, name: true } } } } },
     });
     const authorMap = new Map(authors.map((author) => [author.id, author]));
     return NextResponse.json({
@@ -49,7 +49,7 @@ export async function GET() {
         createdAt: topic.createdAt,
         category: { id: topic.category.id, name: topic.category.name, slug: topic.category.slug },
         replies: topic._count.posts,
-        author: authorMap.get(topic.authorId) ?? { username: "unknown", displayName: "Участник" },
+        author: (() => { const author = authorMap.get(topic.authorId); return author ? { id: author.id, username: author.username, displayName: author.displayName, avatarUrl: author.avatarUrl, roles: author.roles.map((entry) => entry.role.code) } : { username: "unknown", displayName: "Участник", roles: ["MEMBER"] }; })(),
       })),
     }, { headers: { "Cache-Control": "no-store" } });
   } catch {
