@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createSession, verifyPassword } from "@/lib/auth";
+import { enforceRateLimit, requestIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,6 +17,10 @@ export async function POST(request: NextRequest) {
   if (!identifier || !password || identifier.length > 254 || password.length > 128) {
     return NextResponse.json({ error: "Неверный логин или пароль." }, { status: 400 });
   }
+
+  const ip = requestIp(request);
+  const allowed = await enforceRateLimit([`login:ip:${ip}`, `login:identity:${ip}:${identifier.toLowerCase()}`], 10, 15);
+  if (!allowed) return NextResponse.json({ error: "Слишком много попыток. Повторите позже." }, { status: 429 });
 
   const user = await prisma.user.findFirst({
     where: {
