@@ -1,7 +1,7 @@
 'use client';
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowUpRight, UserRound, ShoppingBag, Search, Bell, LayoutGrid, MessageSquare, BriefcaseBusiness, BookOpen, FlaskConical, CalendarDays, Image as ImageIcon, Newspaper, LifeBuoy, Code2, ShieldCheck, Wallet, Users, Sparkles, ChevronRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, UserRound, ShoppingBag, LayoutGrid, MessageSquare, BriefcaseBusiness, BookOpen, FlaskConical, CalendarDays, Image as ImageIcon, Newspaper, LifeBuoy, Code2, ShieldCheck, Wallet, Users, Sparkles, ChevronRight } from "lucide-react";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { DepartmentMetalMark } from "@/components/department-metal-mark";
 
