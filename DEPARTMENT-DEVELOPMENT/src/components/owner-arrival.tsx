@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 const ArrivalShader = dynamic(() => import("@/components/owner-arrival-shader"), {
   ssr: false,
@@ -11,6 +13,12 @@ const ArrivalShader = dynamic(() => import("@/components/owner-arrival-shader"),
 const ArrivalMetalMark = dynamic(() => import("@/components/owner-metal-mark"), { ssr: false, loading: () => null });
 
 export function OwnerArrival({ displayName }: { displayName: string }) {
+  const router = useRouter();
+  useEffect(() => {
+    const timer = window.setTimeout(() => router.replace("/admin"), 6200);
+    return () => window.clearTimeout(timer);
+  }, [router]);
+
   return (
     <section className="owner-arrival">
       <ArrivalShader />
@@ -27,6 +35,7 @@ export function OwnerArrival({ displayName }: { displayName: string }) {
           <Link href="/" className="button button-ghost">Войти в экосистему</Link>
         </div>
         <div className="owner-arrival-foot">DEPARTMENT DEVELOPMENT · THE CREATOR · 001</div>
+        <div className="owner-arrival-progress" aria-hidden="true"><span /></div>
       </div>
     </section>
   );
