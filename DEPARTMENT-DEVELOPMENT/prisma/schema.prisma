@@ -50,6 +50,13 @@ enum TicketStatus {
   CLOSED
 }
 
+enum JobStatus {
+  PENDING_REVIEW
+  PUBLISHED
+  REJECTED
+  CLOSED
+}
+
 model User {
   id          String     @id @default(cuid())
   username    String     @unique
@@ -67,6 +74,8 @@ model User {
   orders   Order[]    @relation("BuyerOrders")
   roles    UserRole[]
   sessions Session[]
+  jobPostings JobPosting[] @relation("JobAuthor")
+  jobApplications JobApplication[] @relation("JobApplicant")
 }
 
 model Session {
@@ -329,4 +338,40 @@ model AuthRateLimit {
   count           Int      @default(0)
   windowStartedAt DateTime @default(now())
   updatedAt       DateTime @updatedAt
+}
+
+
+model JobPosting {
+  id             String    @id @default(cuid())
+  authorId       String
+  title          String
+  slug           String    @unique
+  description    String
+  employmentType String
+  location       String?
+  remote         Boolean   @default(true)
+  status         JobStatus @default(PENDING_REVIEW)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  author       User             @relation("JobAuthor", fields: [authorId], references: [id])
+  applications JobApplication[]
+
+  @@index([status, createdAt])
+  @@index([authorId, createdAt])
+}
+
+model JobApplication {
+  id          String   @id @default(cuid())
+  jobId       String
+  applicantId String
+  message     String
+  status      String   @default("NEW")
+  createdAt   DateTime @default(now())
+
+  job       JobPosting @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  applicant User       @relation("JobApplicant", fields: [applicantId], references: [id])
+
+  @@unique([jobId, applicantId])
+  @@index([applicantId, createdAt])
 }
