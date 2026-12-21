@@ -41,7 +41,7 @@ export function OwnerWalletControl() {
       if (!response.ok) throw new Error(result.error || "Операция не выполнена.");
       setMessage("Готово: @" + result.username + " — баланс " + result.balance + " D-C.");
       setAmount(""); setReason(""); setRequestKey("");
-      await load();
+      try { await load(); } catch { setMessage("Операция проведена. Не удалось обновить список — обновите страницу."); }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Ошибка операции.");
     } finally { setBusy(false); }
