@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
+import { enforceRateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -59,6 +60,9 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Для публикации войдите в аккаунт." }, { status: 401 });
+  if (!await enforceRateLimit([`forum:topic:${user.id}`], 5, 15)) {
+    return NextResponse.json({ error: "Слишком часто. Можно создать не более 5 тем за 15 минут." }, { status: 429 });
+  }
 
   let body: unknown;
   try { body = await request.json(); } catch {
