@@ -23,6 +23,7 @@ export async function PATCH(request: NextRequest) {
   if (!access.user) return NextResponse.json({ error: access.response?.error }, { status: access.response?.status ?? 403 });
   let payload: unknown;
   try { payload = await request.json(); } catch { return NextResponse.json({ error: "Некорректный запрос." }, { status: 400 }); }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return NextResponse.json({ error: "Некорректный запрос." }, { status: 400 });
   const data = payload as Record<string, unknown>;
   const id = typeof data.id === "string" ? data.id : "";
   const status = data.status;
