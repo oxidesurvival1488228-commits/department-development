@@ -2,21 +2,37 @@ import Link from "next/link";
 import { IdentityPanel } from "@/components/identity-panel";
 import { getCurrentUser } from "@/lib/auth";
 import { OrderHistory } from "@/components/order-history";
+import { ArrowUpRight, BriefcaseBusiness, LifeBuoy, MessageSquare, Package, Settings2, ShoppingBag, Wallet } from "lucide-react";
 
 export const dynamic = "force-dynamic";
+const shortcuts = [
+  {title:"Маркетплейс",description:"Покупки и цифровые продукты",href:"/marketplace",icon:ShoppingBag},
+  {title:"Мои заказы",description:"История покупок и лицензии",href:"/account#orders",icon:Package},
+  {title:"Кошелёк",description:"Баланс и журнал операций",href:"/wallet",icon:Wallet},
+  {title:"Форум",description:"Ваши обсуждения и ответы",href:"/community",icon:MessageSquare},
+  {title:"Работа",description:"Вакансии и отклики",href:"/jobs",icon:BriefcaseBusiness},
+  {title:"Поддержка",description:"Обращения и помощь",href:"/support",icon:LifeBuoy},
+];
 
 export default async function AccountPage() {
   const user = await getCurrentUser();
   const isOwner = Boolean(user?.roles.includes("THE_CREATOR"));
-  return <div className="container narrow-page">
-    <div className="eyebrow">DEPARTMENT IDENTITY</div>
-    <h1>Ваше пространство.</h1>
-    <p className="muted">Единый аккаунт для модулей DEPARTMENT DEVELOPMENT.</p>
+  return <div className="container narrow-page account-hub">
+    <div className="eyebrow">DEPARTMENT IDENTITY / PERSONAL SPACE</div>
+    <h1>{user ? "Добро пожаловать в аккаунт." : "Ваше пространство."}</h1>
+    <p className="muted">Единая точка доступа к продуктам, сообществу и инструментам DEPARTMENT DEVELOPMENT.</p>
     <IdentityPanel initialUser={user ? { username: user.username, displayName: user.displayName } : null} />
     {user && <>
-      <p className="small muted">Роли аккаунта: {user.roles.join(", ") || "MEMBER"}</p>
-      {isOwner && <Link href="/admin" className="button owner-account-link">Открыть Owner Control Center <span aria-hidden="true">↗</span></Link>}
-      <OrderHistory />
+      <section className="account-profile-strip">
+        <div className="account-profile-mark">{(user.displayName || user.username).slice(0,1).toUpperCase()}</div>
+        <div className="account-profile-data"><span className="eyebrow">SIGNED IN / ACTIVE IDENTITY</span><h2>{user.displayName || user.username}</h2><p>@{user.username} · {user.email || "Email не указан"}</p><small>Роли: {user.roles.join(", ") || "MEMBER"}</small></div>
+        <span className="account-status"><i/> АКТИВЕН</span>
+      </section>
+      <section className="account-shortcuts"><div className="account-section-head"><div><div className="eyebrow">YOUR WORKSPACE</div><h2>Быстрый доступ</h2></div><Link href="/modules" className="text-link">Все модули <ArrowUpRight size={15}/></Link></div>
+        <div className="account-shortcut-grid">{shortcuts.map(item=>{const Icon=item.icon;return <Link href={item.href} key={item.href} className="account-shortcut"><span><Icon size={18}/></span><div><b>{item.title}</b><small>{item.description}</small></div><ArrowUpRight size={14}/></Link>})}</div>
+      </section>
+      {isOwner && <Link href="/admin" className="button owner-account-link">Открыть Owner Control Center <ArrowUpRight size={16}/></Link>}
+      <div id="orders"><OrderHistory /></div>
     </>}
   </div>;
 }
