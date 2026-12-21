@@ -40,7 +40,7 @@ export default async function Home(){
      <HeroStage/>
      <div className="hero-art-label label-top"><span>LIVE SYSTEM</span><b>CORE / 001</b></div>
      <div className="hero-art-label label-bottom"><span>BUILD · CONNECT · SHIP</span><b>ONLINE <i/></b></div>
-     <div className="hero-coordinate">35° 13' 08" N<br/>DIGITAL / NODE</div>
+     <div className="hero-coordinate">35° 13′ 08″ N<br/>DIGITAL / NODE</div>
     </div>
    </div>
    <div className="hero-index"><span>SCROLL TO EXPLORE</span><div/></div>
