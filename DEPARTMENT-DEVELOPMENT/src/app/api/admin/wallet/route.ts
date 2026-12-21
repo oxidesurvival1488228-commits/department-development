@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { randomUUID } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { requireOwner } from "@/lib/authorization";
 
@@ -37,7 +36,8 @@ export async function POST(request: NextRequest) {
   const direction = data.direction === "DEBIT" ? "DEBIT" : data.direction === "CREDIT" ? "CREDIT" : null;
   const amountRaw = typeof data.amount === "string" ? data.amount.trim() : String(data.amount ?? "");
   const reason = typeof data.reason === "string" ? data.reason.trim().slice(0, 180) : "";
-  if (!identifier || identifier.length > 254 || !direction || !/^[1-9][0-9]{0,11}$/.test(amountRaw) || !reason) {
+  const requestKey = typeof data.idempotencyKey === "string" ? data.idempotencyKey : "";
+  if (!identifier || identifier.length > 254 || !direction || !/^[1-9][0-9]{0,11}$/.test(amountRaw) || !reason || !/^[0-9a-f-]{36}$/i.test(requestKey)) {
     return NextResponse.json({ error: "Укажите пользователя, целое количество D-C и причину операции." }, { status: 400 });
   }
   const amount = BigInt(amountRaw);
@@ -51,11 +51,17 @@ export async function POST(request: NextRequest) {
       await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${target.id}))`;
       const current = await tx.ledgerEntry.findMany({ where: { accountId: target.id, currency: "DC" }, select: { amountMinor: true, direction: true } });
       const balance = current.reduce((sum, e) => sum + (e.direction === "CREDIT" ? e.amountMinor : -e.amountMinor), 0n);
+      const idempotencyKey = "owner-adjustment:" + requestKey;
+      const existing = await tx.ledgerEntry.findUnique({ where: { idempotencyKey } });
+      if (existing) {
+        if (existing.accountId !== target.id || existing.currency !== "DC" || existing.amountMinor !== amount || existing.direction !== direction) throw new Error("IDEMPOTENCY_CONFLICT");
+        return { username: target.username, balance: balance.toString() };
+      }
       if (direction === "DEBIT" && balance < amount) throw new Error("INSUFFICIENT_BALANCE");
       const entry = await tx.ledgerEntry.create({ data: {
         accountId: target.id, currency: "DC", amountMinor: amount, direction,
         reference: "OWNER_ADJUSTMENT: " + reason,
-        idempotencyKey: "owner-adjustment:" + randomUUID(),
+        idempotencyKey,
       }});
       await tx.auditLog.create({ data: {
         actorId: access.user!.id, action: direction === "CREDIT" ? "wallet.dc.credit" : "wallet.dc.debit",
@@ -69,6 +75,7 @@ export async function POST(request: NextRequest) {
     const message = error instanceof Error ? error.message : "";
     if (message === "USER_NOT_FOUND") return NextResponse.json({ error: "Пользователь не найден." }, { status: 404 });
     if (message === "INSUFFICIENT_BALANCE") return NextResponse.json({ error: "Недостаточно D-C для списания." }, { status: 409 });
+    if (message === "IDEMPOTENCY_CONFLICT") return NextResponse.json({ error: "Ключ операции уже использован для другого начисления." }, { status: 409 });
     return NextResponse.json({ error: "Не удалось провести операцию. Обновите страницу и попробуйте снова." }, { status: 500 });
   }
 }
