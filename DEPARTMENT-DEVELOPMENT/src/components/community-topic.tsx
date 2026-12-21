@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
-type Author = { username: string; displayName?: string | null };
+type Author = { username: string; displayName?: string | null; avatarUrl?: string | null; roles?: string[] };
 type Post = { id: string; body: string; createdAt: string; author: Author };
 type Topic = { id: string; title: string; body: string; pinned: boolean; createdAt: string; category: { name: string; slug: string }; author: Author };
 
@@ -49,13 +49,13 @@ export function CommunityTopic({ id }: { id: string }) {
     <article className="topic-card topic-detail-card">
       <div className="topic-card-meta"><span>{topic.category.name}</span><span>{new Date(topic.createdAt).toLocaleString("ru-RU")}</span></div>
       <h1>{topic.pinned ? "Закреплено · " : ""}{topic.title}</h1>
-      <p className="muted">Автор: {topic.author.displayName || topic.author.username}</p>
+      <p className="muted">Автор: {topic.author.displayName || topic.author.username} {(topic.author.roles||[]).map(role=><span className={"forum-role forum-role-"+role.toLowerCase().replace(/_/g,"-")} key={role}>{({THE_CREATOR:"Создатель",OWNER:"Владелец",DEPARTMENT_ADMIN:"Администратор",MODERATOR:"Модератор",DEVELOPER:"Разработчик",CREATOR:"Автор",PARTNER:"Партнёр",MEMBER:"Участник"} as Record<string,string>)[role]||role}</span>)}</p>
       <div className="topic-body">{topic.body}</div>
     </article>
     <section className="community-replies">
       <div className="eyebrow">DISCUSSION · {posts.length} ОТВЕТОВ</div>
       {posts.length ? posts.map((post) => <article className="topic-card reply-card" key={post.id}>
-        <div className="topic-card-meta"><strong>{post.author.displayName || post.author.username}</strong><span>{new Date(post.createdAt).toLocaleString("ru-RU")}</span></div>
+        <div className="topic-card-meta"><strong>{post.author.displayName || post.author.username}</strong> {(post.author.roles||[]).map(role=><span className={"forum-role forum-role-"+role.toLowerCase().replace(/_/g,"-")} key={role}>{({THE_CREATOR:"Создатель",OWNER:"Владелец",DEPARTMENT_ADMIN:"Администратор",MODERATOR:"Модератор",DEVELOPER:"Разработчик",CREATOR:"Автор",PARTNER:"Партнёр",MEMBER:"Участник"} as Record<string,string>)[role]||role}</span>)<span>{new Date(post.createdAt).toLocaleString("ru-RU")}</span></div>
         <p>{post.body}</p>
       </article>) : <div className="notice">Пока нет ответов. Начните обсуждение.</div>}
     </section>
