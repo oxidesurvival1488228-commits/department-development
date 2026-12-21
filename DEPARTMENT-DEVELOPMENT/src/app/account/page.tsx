@@ -18,7 +18,7 @@ const shortcuts = [
 
 export default async function AccountPage() {
   const user = await getCurrentUser();
-  const isOwner = Boolean(user?.roles.includes("THE_CREATOR"));
+  const canAccessAdmin = Boolean(user?.roles.some(role => ["THE_CREATOR", "OWNER", "DEPARTMENT_ADMIN", "MODERATOR"].includes(role)));
   return <div className="container narrow-page account-hub">
     <div className="eyebrow">DEPARTMENT IDENTITY / PERSONAL SPACE</div>
     <h1>{user ? "Добро пожаловать в аккаунт." : "Ваше пространство."}</h1>
@@ -34,7 +34,7 @@ export default async function AccountPage() {
       <section className="account-shortcuts"><div className="account-section-head"><div><div className="eyebrow">YOUR WORKSPACE</div><h2>Быстрый доступ</h2></div><Link href="/modules" className="text-link">Все модули <ArrowUpRight size={15}/></Link></div>
         <div className="account-shortcut-grid">{shortcuts.map(item=>{const Icon=item.icon;return <Link href={item.href} key={item.href} className="account-shortcut"><span><Icon size={18}/></span><div><b>{item.title}</b><small>{item.description}</small></div><ArrowUpRight size={14}/></Link>})}</div>
       </section>
-      {isOwner && <Link href="/admin" className="button owner-account-link">Открыть Owner Control Center <ArrowUpRight size={16}/></Link>}
+      {canAccessAdmin && <Link href="/admin" className="button owner-account-link">Открыть панель управления <ArrowUpRight size={16}/></Link>}
       <div id="orders"><OrderHistory /></div>
     </>}
   </div>;
