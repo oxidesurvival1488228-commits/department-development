@@ -6,7 +6,7 @@ import { ProfileEditor } from "@/components/profile-editor";
 import { ArrowUpRight, BriefcaseBusiness, LifeBuoy, MessageSquare, Package, Settings2, ShoppingBag, Wallet } from "lucide-react";
 
 export const dynamic = "force-dynamic";
-const shortcuts = [
+const roleNames: Record<string, string> = { THE_CREATOR: "Создатель", OWNER: "Владелец", DEPARTMENT_ADMIN: "Администратор", MODERATOR: "Модератор", DEVELOPER: "Разработчик", CREATOR: "Автор", PARTNER: "Партнёр", MEMBER: "Участник" };\nconst shortcuts = [
   {title:"Маркетплейс",description:"Покупки и цифровые продукты",href:"/marketplace",icon:ShoppingBag},
   {title:"Мои заказы",description:"История покупок и лицензии",href:"/account#orders",icon:Package},
   {title:"Кошелёк",description:"Баланс и журнал операций",href:"/wallet",icon:Wallet},
@@ -27,7 +27,7 @@ export default async function AccountPage() {
       <ProfileEditor initialProfile={{ username: user.username, displayName: user.displayName || "", avatarUrl: user.avatarUrl || "", bannerUrl: user.bannerUrl || "", bio: user.bio || "" }} />
       <section className="account-profile-strip">
         <div className="account-profile-mark">{user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : (user.displayName || user.username).slice(0,1).toUpperCase()}</div>
-        <div className="account-profile-data"><span className="eyebrow">SIGNED IN / ACTIVE IDENTITY</span><h2>{user.displayName || user.username}</h2><p>@{user.username} · {user.email || "Email не указан"}</p><small>Роли: {user.roles.join(", ") || "MEMBER"}</small></div>
+        <div className="account-profile-data"><span className="eyebrow">SIGNED IN / ACTIVE IDENTITY</span><h2>{user.displayName || user.username}</h2><p>@{user.username} · {user.email || "Email не указан"}</p><div className="account-role-list"><span className="account-role-label">ВАША РОЛЬ</span>{(user.roles.length ? user.roles : ["MEMBER"]).map(role => <span className={"account-role-badge role-" + role.toLowerCase().replace(/_/g, "-")} key={role}>{roleNames[role] || role.replace(/_/g, " ")}</span>)}</div></div>
         <span className="account-status"><i/> АКТИВЕН</span>
       </section>
       <section className="account-shortcuts"><div className="account-section-head"><div><div className="eyebrow">YOUR WORKSPACE</div><h2>Быстрый доступ</h2></div><Link href="/modules" className="text-link">Все модули <ArrowUpRight size={15}/></Link></div>
