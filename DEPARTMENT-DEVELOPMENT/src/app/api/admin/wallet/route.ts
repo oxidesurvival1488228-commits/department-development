@@ -31,6 +31,7 @@ export async function POST(request: NextRequest) {
   if (!access.user) return NextResponse.json({ error: access.response?.error }, { status: access.response?.status ?? 403 });
   let body: unknown;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Некорректный запрос." }, { status: 400 }); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ error: "Некорректный запрос." }, { status: 400 });
   const data = body as Record<string, unknown>;
   const identifier = typeof data.identifier === "string" ? data.identifier.trim() : "";
   const direction = data.direction === "DEBIT" ? "DEBIT" : data.direction === "CREDIT" ? "CREDIT" : null;
