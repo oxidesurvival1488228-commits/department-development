@@ -1,0 +1,31 @@
+"use client";
+
+import Link from "next/link";
+import dynamic from "next/dynamic";
+
+const ArrivalShader = dynamic(() => import("@/components/owner-arrival-shader"), {
+  ssr: false,
+  loading: () => null,
+});
+
+export function OwnerArrival({ displayName }: { displayName: string }) {
+  return (
+    <section className="owner-arrival">
+      <ArrivalShader />
+      <div className="owner-arrival-card">
+        <div className="owner-arrival-mark" aria-label="DEPARTMENT">D</div>
+        <div className="owner-arrival-kicker">IDENTITY VERIFIED · ROOT ACCESS GRANTED</div>
+        <h1 className="owner-arrival-title">Добро пожаловать,<br/><em>Создатель.</em></h1>
+        <p className="owner-arrival-copy">
+          {displayName}, DEPARTMENT распознал вашу подтверждённую личность.
+          Права THE CREATOR активированы. Экосистема ждёт ваших решений.
+        </p>
+        <div className="owner-arrival-actions">
+          <Link href="/admin" className="button">Открыть Owner Control Center ↗</Link>
+          <Link href="/" className="button button-ghost">Войти в экосистему</Link>
+        </div>
+        <div className="owner-arrival-foot">DEPARTMENT DEVELOPMENT · THE CREATOR · 001</div>
+      </div>
+    </section>
+  );
+}
