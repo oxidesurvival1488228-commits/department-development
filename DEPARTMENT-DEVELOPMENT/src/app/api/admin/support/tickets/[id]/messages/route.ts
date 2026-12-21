@@ -14,6 +14,7 @@ export async function POST(request:NextRequest,{params}:{params:Promise<{id:stri
  const {id}=await params;
  let body:unknown;
  try{body=await request.json();}catch{return NextResponse.json({error:"Некорректный запрос."},{status:400});}
+ if(!body||typeof body!=="object"||Array.isArray(body))return NextResponse.json({error:"Некорректный запрос."},{status:400});
  const data=body as Record<string,unknown>;
  const message=typeof data.message==="string"?data.message.trim():"";
  const status=data.status;
