@@ -35,3 +35,7 @@ If this Google account already has a normal email/password account, Google sign-
 
 ## Design dependencies
 The UI uses Paper Shaders, ShaderGradient, and React Three Fiber. React Three Fiber v9 is paired with React 19 as required by the upstream ShaderGradient compatibility notes. The hero scene lazy-loads to keep initial text and navigation available before WebGL starts.
+
+
+## Owner email
+The designated owner identity is `oxidesurvival1488228@gmail.com`. It is intentionally not promoted by password registration. The owner must authenticate with Google so the callback can validate Google's signed/verified email claim. This prevents another person from typing the public email into a signup form and taking over the platform.
