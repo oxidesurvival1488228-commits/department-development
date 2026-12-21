@@ -1,36 +1,24 @@
-# Owner auto-access — quick setup
+# Owner access without Google
 
-The owner email is stored as a sensitive Vercel environment variable `DEPARTMENT_OWNER_EMAIL`, not hard-coded into the public repository. Only a Google OAuth callback with Google's verified-email claim can grant `THE_CREATOR`.
+DEPARTMENT V1 uses email + password for normal registration and sign-in. Google OAuth is not required.
 
-## One-time Vercel setup
+## First owner account
 
-In Vercel → project `department-developmentv1` → Settings → Environment Variables, add these for **Preview**:
+1. Open the V1 Preview and go to `/account`.
+2. Choose **Создать аккаунт**.
+3. Register with the email configured in Vercel as the sensitive `DEPARTMENT_OWNER_EMAIL` value. Choose a strong unique password and keep it private.
+4. After the account exists, open the GitHub repository → **Actions** → **Bootstrap THE CREATOR owner** → **Run workflow**.
+5. Enter the same owner email and type `CREATE_OWNER` in the confirmation field.
+6. Run the workflow. It will refuse to replace an existing THE_CREATOR account and records an audit event.
+7. Sign in on V1 using the same email and password. Open `/admin`.
 
-- `GOOGLE_CLIENT_ID` — from Google Cloud OAuth client.
-- `GOOGLE_CLIENT_SECRET` — from the same OAuth client; keep it secret.
-- `APP_URL` — `https://department-developmentv1-git-fe-2957f5-blacks-projects-d0e86018.vercel.app`
+The workflow requires the repository's protected GitHub Actions secrets `DATABASE_URL` and `DATABASE_URL_UNPOOLED`. Do not put database credentials in chat or commit them to the repository.
 
-Do not paste the client secret into GitHub or chat.
+## Security notes
 
-In Google Cloud Console, configure an OAuth Web application:
-- Authorized JavaScript origin: `https://department-developmentv1-git-fe-2957f5-blacks-projects-d0e86018.vercel.app`
-- Authorized redirect URI: `https://department-developmentv1-git-fe-2957f5-blacks-projects-d0e86018.vercel.app/api/auth/google/callback`
-
-Save changes, then redeploy the Preview branch. If Vercel assigns a different stable branch alias, use that exact alias in both Google Cloud and `APP_URL`.
-
-## Your first owner login
-
-1. Open the V1 Preview.
-2. Go to `/account`.
-3. Press **Продолжить с Google**.
-4. Select the Google account whose address is stored in the Vercel-only `DEPARTMENT_OWNER_EMAIL` variable.
-5. On successful verified sign-in, the server creates/links your account, serializes the first-owner assignment, grants `THE_CREATOR`, records the audit event and opens `/owner-welcome`.
-6. Press **Открыть Owner Control Center** to enter `/admin`.
-
-If that Google identity already has a password-based account, the callback links it by exact verified email. Password-only registration for the reserved owner address is blocked. The welcome animation automatically redirects to `/admin` after a few seconds; the button opens it immediately.
-
-## Safety
-- The owner grant is not performed by client JavaScript or by a user-editable email field.
-- If another user already owns `THE_CREATOR`, the callback refuses to overwrite that assignment.
-- `/owner-welcome` and `/admin` enforce roles server-side.
-- The old production project and its domain are not changed by this Preview setup.
+- Email + password proves control of the DEPARTMENT account, not independently ownership of the mailbox. Keep the password private and use a strong unique password.
+- The protected owner role is assigned through a repository workflow with explicit confirmation, not by trusting an email field in a public registration request.
+- The owner role cannot be replaced by the workflow if another account already owns it.
+- `/admin`, `/owner`, and financial mutations enforce permissions server-side.
+- The Google OAuth route files may remain in the codebase for later optional use, but the account interface does not require or advertise Google sign-in.
+- This workflow is for the V1 Preview branch. The existing production site remains untouched.
