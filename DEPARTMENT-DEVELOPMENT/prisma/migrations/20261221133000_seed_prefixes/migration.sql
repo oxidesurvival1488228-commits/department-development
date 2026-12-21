@@ -1,0 +1,23 @@
+INSERT INTO "Prefix" ("id","code","label","groupName","active","required","createdAt") VALUES
+('prefix_sa_mp','SA-MP','SA-MP','Game Development',true,true,NOW()),
+('prefix_cr_mp','CR-MP','CR-MP','Game Development',true,true,NOW()),
+('prefix_minecraft','MINECRAFT','Minecraft','Game Development',true,true,NOW()),
+('prefix_fivem','FIVEM','FiveM','Game Development',true,true,NOW()),
+('prefix_roblox','ROBLOX','Roblox','Game Development',true,true,NOW()),
+('prefix_unity','UNITY','Unity','Game Development',true,true,NOW()),
+('prefix_unreal','UNREAL','Unreal Engine','Game Development',true,true,NOW()),
+('prefix_website','WEBSITE','Website','Web & Software',true,true,NOW()),
+('prefix_web_app','WEB-APP','Web App','Web & Software',true,true,NOW()),
+('prefix_bot','BOT','Bot','Web & Software',true,true,NOW()),
+('prefix_api','API','API','Web & Software',true,true,NOW()),
+('prefix_cms','CMS','CMS','Web & Software',true,true,NOW()),
+('prefix_software','SOFTWARE','Software','Web & Software',true,true,NOW()),
+('prefix_script','SCRIPT','Script','Web & Software',true,true,NOW()),
+('prefix_automation','AUTOMATION','Automation','Web & Software',true,true,NOW()),
+('prefix_plugin','PLUGIN','Plugin','Web & Software',true,true,NOW()),
+('prefix_ui_ux','UI-UX','UI/UX','Design & Media',true,true,NOW()),
+('prefix_3d','3D','3D','3D & Motion',true,true,NOW()),
+('prefix_graphics','GRAPHICS','Graphics','Design & Media',true,true,NOW()),
+('prefix_video','VIDEO','Video','Design & Media',true,true,NOW()),
+('prefix_motion','MOTION','Motion','Design & Media',true,true,NOW())
+ON CONFLICT ("code") DO NOTHING;
