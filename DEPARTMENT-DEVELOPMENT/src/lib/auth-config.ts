@@ -1,6 +1,6 @@
 /**
- * Authentication integration boundary.
- * Select and configure Better Auth/Auth.js only after OAuth applications and deployment URLs exist.
- * Do not ship mock sessions or trust client-supplied role claims.
+ * Identity uses first-party, database-backed opaque sessions.
+ * Passwords are scrypt-hashed; browser tokens are HttpOnly and stored as SHA-256 hashes.
+ * Role and permission decisions must always be made on the server.
  */
-export const authConfigurationStatus="not-configured" as const;
+export const authConfigurationStatus = "session-auth-enabled" as const;
