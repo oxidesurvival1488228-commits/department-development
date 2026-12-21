@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { IdentityPanel } from "@/components/identity-panel";
 import { getCurrentUser } from "@/lib/auth";
 import { OrderHistory } from "@/components/order-history";
@@ -27,7 +28,7 @@ export default async function AccountPage() {
     {user && <>
       <ProfileEditor initialProfile={{ username: user.username, displayName: user.displayName || "", avatarUrl: user.avatarUrl || "", bannerUrl: user.bannerUrl || "", bio: user.bio || "" }} />
       <section className="account-profile-strip">
-        <div className="account-profile-mark">{user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : (user.displayName || user.username).slice(0,1).toUpperCase()}</div>
+        <div className="account-profile-mark">{user.avatarUrl ? <Image unoptimized src={user.avatarUrl} alt="" width={54} height={54} /> : (user.displayName || user.username).slice(0,1).toUpperCase()}</div>
         <div className="account-profile-data"><span className="eyebrow">SIGNED IN / ACTIVE IDENTITY</span><h2>{user.displayName || user.username}</h2><p>@{user.username} · {user.email || "Email не указан"}</p><div className="account-role-list"><span className="account-role-label">ВАША РОЛЬ</span>{(user.roles.length ? user.roles : ["MEMBER"]).map(role => <span className={"account-role-badge role-" + role.toLowerCase().replace(/_/g, "-")} key={role}>{roleNames[role] || role.replace(/_/g, " ")}</span>)}</div></div>
         <span className="account-status"><i/> АКТИВЕН</span>
       </section>
