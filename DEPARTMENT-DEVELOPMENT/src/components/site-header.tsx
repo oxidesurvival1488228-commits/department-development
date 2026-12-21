@@ -5,7 +5,8 @@ import { Menu, X, ArrowUpRight, UserRound, ShoppingBag, Search, Bell, LayoutGrid
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { DepartmentMetalMark } from "@/components/department-metal-mark";
 
-const groups = [
+type NavIcon = typeof ShoppingBag;
+const groups: { title: string; items: [string, string, NavIcon, string][] }[] = [
  {title:"ПЛАТФОРМА",items:[["Маркетплейс","/marketplace",ShoppingBag,"Продукты, инструменты и решения"],["Форум","/community",MessageSquare,"Обсуждения и база знаний"],["Модули экосистемы","/modules",LayoutGrid,"Все сервисы DEPARTMENT"],["Обмен","/exchange",ArrowUpRight,"Обмен и операции"]] },
  {title:"СОЗДАТЬ И РАЗВИВАТЬ",items:[["Creator Studio","/creator",Sparkles,"Публикации и продукты авторов"],["Работа и вакансии","/jobs",BriefcaseBusiness,"Команды и проекты"],["Академия","/academy",BookOpen,"Обучение и материалы"],["Labs","/labs",FlaskConical,"Эксперименты и инструменты"],["Showcase","/showcase",ImageIcon,"Проекты участников"],["Галерея","/gallery",ImageIcon,"Визуальные работы"]] },
  {title:"СООБЩЕСТВО И СЕРВИСЫ",items:[["Партнёрам","/partners",Users,"Партнёрская программа"],["События","/events",CalendarDays,"Календарь сообщества"],["Новости","/news",Newspaper,"Обновления платформы"],["Поддержка","/support",LifeBuoy,"Центр помощи"],["Bug Bounty","/bug-bounty",ShieldCheck,"Сообщить об уязвимости"],["API","/api",Code2,"Документация разработчика"]] },
