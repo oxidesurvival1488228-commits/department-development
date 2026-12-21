@@ -1,6 +1,6 @@
 # Owner auto-access — quick setup
 
-The owner email is fixed in server-side code: `oxidesurvival1488228@gmail.com`. It is an identifier, not a password or secret. Only a Google OAuth callback with Google's verified-email claim can grant `THE_CREATOR`.
+The owner email is stored as a sensitive Vercel environment variable `DEPARTMENT_OWNER_EMAIL`, not hard-coded into the public repository. Only a Google OAuth callback with Google's verified-email claim can grant `THE_CREATOR`.
 
 ## One-time Vercel setup
 
