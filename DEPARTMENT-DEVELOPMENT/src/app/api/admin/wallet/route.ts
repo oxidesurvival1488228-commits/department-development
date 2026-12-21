@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const access = await requireOwner();
   if (!access.user) return NextResponse.json({ error: access.response?.error }, { status: access.response?.status ?? 403 });
-  const [users, entries] = await Promise.all([
+  const [users, entries, grouped] = await Promise.all([
     prisma.user.findMany({ where: { status: "ACTIVE" }, select: { id: true, username: true, displayName: true, email: true }, orderBy: { createdAt: "desc" }, take: 200 }),
     prisma.ledgerEntry.findMany({ where: { currency: "DC" }, orderBy: { createdAt: "desc" }, take: 100 }),
   ]);
