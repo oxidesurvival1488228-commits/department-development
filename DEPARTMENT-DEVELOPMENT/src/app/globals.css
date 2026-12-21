@@ -35,3 +35,6 @@
 @media(max-width:560px){.wallet-balance-grid{grid-template-columns:1fr}}
 
 .partner-panel{margin-top:30px}.partner-panel h2{font-size:19px;margin:10px 0}.partner-code{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:18px 0}.partner-code span{font-size:10px;color:var(--muted)}.partner-code strong{letter-spacing:.12em;font-size:17px}
+
+.creator-studio{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);gap:22px;align-items:start;margin-top:28px}.creator-studio h2{font-size:18px;margin:8px 0 14px}.creator-products{display:grid;gap:12px}.creator-product{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.prefix-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.prefix-option{display:flex!important;align-items:center;gap:7px!important;font-size:10px!important}.prefix-option input{width:auto;height:auto}.creator-product .order-card-total{font-size:10px}
+@media(max-width:850px){.creator-studio{grid-template-columns:1fr}}
