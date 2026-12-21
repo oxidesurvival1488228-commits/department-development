@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
 type Category = { id: string; name: string; slug: string };
@@ -18,7 +18,7 @@ export function CommunityBoard() {
   const [message,setMessage] = useState("");
   const [busy,setBusy] = useState(false);
 
-  async function refresh() {
+  const refresh = useCallback(async () => {
     try {
       const response = await fetch("/api/community/topics",{cache:"no-store"});
       const data = await response.json();
@@ -29,8 +29,8 @@ export function CommunityBoard() {
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Форум недоступен.");
     }
-  }
-  useEffect(()=>{ void refresh(); },[]);
+  }, [categoryId]);
+  useEffect(()=>{ void refresh(); },[refresh]);
 
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage("");
