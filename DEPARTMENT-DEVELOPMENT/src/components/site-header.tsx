@@ -14,7 +14,7 @@ const groups: { title: string; items: [string, string, NavIcon, string][] }[] = 
 ];
 export function SiteHeader(){
  const [open,setOpen]=useState(false);
- const [account,setAccount]=useState<{username:string;displayName?:string|null}|null>(null);
+ const [account,setAccount]=useState<{username:string;displayName?:string|null;roles?:string[]}|null>(null);
  useEffect(()=>{let active=true;fetch("/api/auth/me",{credentials:"same-origin",cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(active&&d?.user)setAccount(d.user)}).catch(()=>{});return()=>{active=false}},[]);
  useEffect(()=>{if(!open)return;const old=document.body.style.overflow;document.body.style.overflow="hidden";const key=(e:KeyboardEvent)=>{if(e.key==="Escape")setOpen(false)};window.addEventListener("keydown",key);return()=>{document.body.style.overflow=old;window.removeEventListener("keydown",key)}},[open]);
  return <header className="site-header spatial-header">
@@ -27,7 +27,7 @@ export function SiteHeader(){
   {open&&<div className="spatial-menu-backdrop" onClick={()=>setOpen(false)}>
    <section className="spatial-mega-menu" role="dialog" aria-modal="true" aria-label="Навигация DEPARTMENT" onClick={e=>e.stopPropagation()}>
     <div className="mega-menu-head"><div><span className="eyebrow">DEPARTMENT / NAVIGATION</span><h2>Пространство<br/><em>возможностей.</em></h2></div><button className="mega-close" onClick={()=>setOpen(false)} aria-label="Закрыть меню"><X/></button></div>
-    <div className="mega-menu-grid">{groups.map(group=><div className="mega-menu-group" key={group.title}><div className="mega-group-title">{group.title}</div>{group.items.map(([label,href,Icon,desc])=><Link href={href as string} key={href as string} onClick={()=>setOpen(false)} className="mega-menu-link"><span className="mega-link-icon"><Icon size={17}/></span><span><b>{label as string}</b><small>{desc as string}</small></span><ChevronRight size={15} className="mega-link-arrow"/></Link>)}</div>)}</div>
+    <div className="mega-menu-grid">{groups.map(group=><div className="mega-menu-group" key={group.title}><div className="mega-group-title">{group.title}</div>{group.items.map(([label,href,Icon,desc])=><Link href={href as string} key={href as string} onClick={()=>setOpen(false)} className="mega-menu-link"><span className="mega-link-icon"><Icon size={17}/></span><span><b>{label as string}</b><small>{desc as string}</small></span><ChevronRight size={15} className="mega-link-arrow"/></Link>)}{group.title==="АККАУНТ"&&account?.roles?.some(role=>["THE_CREATOR","OWNER","DEPARTMENT_ADMIN","MODERATOR"].includes(role))&&<Link href="/admin" onClick={()=>setOpen(false)} className="mega-menu-link admin-menu-link"><span className="mega-link-icon"><ShieldCheck size={17}/></span><span><b>Панель управления</b><small>Администрирование и модерация</small></span><ChevronRight size={15} className="mega-link-arrow"/></Link>}</div>)}</div>
     <div className="mega-menu-foot"><div><span className="mega-live-dot"/> ALL SYSTEMS / ONE IDENTITY</div><div className="mega-menu-actions"><Link href="/account" onClick={()=>setOpen(false)}><UserRound size={16}/> {account?"Мой аккаунт":"Войти"}</Link><Link className="button" href="/account?mode=register" onClick={()=>setOpen(false)}>Регистрация <ArrowUpRight size={15}/></Link></div></div>
    </section>
   </div>}
