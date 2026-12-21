@@ -5,7 +5,10 @@ import Link from "next/link";
 
 type Author = { username: string; displayName?: string | null; avatarUrl?: string | null; roles?: string[] };
 type Post = { id: string; body: string; createdAt: string; author: Author };
-type Topic = { id: string; title: string; body: string; pinned: boolean; createdAt: string; category: { name: string; slug: string }; author: Author };\n\nconst roleNames: Record<string, string> = { THE_CREATOR: "Создатель", OWNER: "Владелец", DEPARTMENT_ADMIN: "Администратор", MODERATOR: "Модератор", DEVELOPER: "Разработчик", CREATOR: "Автор", PARTNER: "Партнёр", MEMBER: "Участник" };\nfunction AuthorRoles({ roles = [] }: { roles?: string[] }) { return <>{roles.map((role) => <span className={"forum-role forum-role-" + role.toLowerCase().replace(/_/g, "-")} key={role}>{roleNames[role] || role}</span>)}</>; }
+type Topic = { id: string; title: string; body: string; pinned: boolean; createdAt: string; category: { name: string; slug: string }; author: Author };
+
+const roleNames: Record<string, string> = { THE_CREATOR: "Создатель", OWNER: "Владелец", DEPARTMENT_ADMIN: "Администратор", MODERATOR: "Модератор", DEVELOPER: "Разработчик", CREATOR: "Автор", PARTNER: "Партнёр", MEMBER: "Участник" };
+function AuthorRoles({ roles = [] }: { roles?: string[] }) { return <>{roles.map((role) => <span className={"forum-role forum-role-" + role.toLowerCase().replace(/_/g, "-")} key={role}>{roleNames[role] || role}</span>)}</>; }
 
 export function CommunityTopic({ id }: { id: string }) {
   const [topic, setTopic] = useState<Topic | null>(null);
