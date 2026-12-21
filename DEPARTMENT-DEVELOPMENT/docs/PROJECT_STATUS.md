@@ -6,7 +6,7 @@
 - Четыре темы интерфейса: DEPARTMENT, DARK, BLACK, WHITE; выбор хранится в браузере.
 - Анимация переходов между страницами с поддержкой prefers-reduced-motion.
 - Каталог, аккаунт, регистрация и вход по email/паролю.
-- Google OAuth callback и стартовый маршрут реализованы; вход через Google требует GOOGLE_CLIENT_ID и GOOGLE_CLIENT_SECRET в окружении.
+- Основной вход в V1 — email + пароль; Google OAuth не требуется и не показывается в интерфейсе.
 - Страница вакансий: публикация на модерацию, просмотр опубликованных вакансий и отклики.
 - Форум: страницы обсуждений и ответы авторизованных пользователей.
 - Административная модерация вакансий и товаров, inbox поддержки, обзор метрик; доступ проверяется серверными ролями.
@@ -29,12 +29,12 @@
 
 ## Owner onboarding and visual refresh
 - Reserved owner identity is stored as a sensitive Preview environment variable in Vercel; it is not committed to the public repository.
-- Owner privileges are assigned only after Google reports the exact email as verified.
-- First verified owner OAuth sign-in routes to a protected creator welcome animation.
+- Owner privileges are assigned only by the explicitly confirmed GitHub Actions bootstrap workflow; public registration never grants THE_CREATOR from a submitted email.
+- Successful THE_CREATOR login routes to the protected creator welcome animation.
 - The account page shows Owner Control Center when THE_CREATOR is present.
 - Homepage hero lazy-loads ShaderGradient on React Three Fiber v9; the welcome scene uses Paper MeshGradient and LiquidMetal monogram shaders.
 - CSS liquid-glass surfaces remain the cross-browser, reduced-motion-safe baseline. The original dashersw/liquid-glass-js demo captures the whole page with html2canvas and maintains WebGL render loops; it was not mounted globally because that would add avoidable capture cost and lifecycle risk in this Next.js app.
-- Google OAuth client credentials are not currently present in the Vercel project. Add them privately using `docs/OWNER_AUTO_ACCESS.md` before attempting owner login.
+- Google OAuth credentials are not required for the current email/password login flow.
 
 ## V1 content and owner-finance pass (2026-12-21)
 
@@ -49,3 +49,10 @@
 - Vercel Preview build for commit `3ff382604941bd82d026f23c510334204bdd6186` completed READY; CI run `50818045309` completed successfully. A later Preview build is running for the final idempotency and lint cleanup commit.
 - New module information pages are content-complete but do not imply unavailable integrations: API keys, event registration, file uploads, live news CMS, external payouts, and D-C cash exchange remain unconnected until their respective services and workflows are implemented.
 - Production domain and the legacy Vercel project remain untouched.
+
+## Security hardening (2026-12-21)
+
+- Added baseline HTTP security headers globally: HSTS, frame denial, MIME sniffing protection, strict referrer policy, and DNS prefetch control.
+- Kept a Content Security Policy out of this pass because the app uses shader/WebGL assets and inline framework resources; a restrictive policy must be introduced with browser-level validation rather than guessed.
+- Latest CI run for commit `53854922b2c70b9d73e360b52777503d52c38c60` completed successfully across Prisma validation, TypeScript, tests, and build. The security-header change is a newer commit and must pass its own CI before it is treated as verified.
+- The separate Vercel V1 Preview deployment is READY; deployment access protection may still require an authorized Vercel session.
