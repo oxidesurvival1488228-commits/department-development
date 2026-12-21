@@ -25,3 +25,13 @@
 - Реальные платежи и выплаты без провайдера, юридической проверки и соответствующей инфраструктуры.
 
 Это рабочая развиваемая V1-сборка, но не коммерческий production-релиз. Все внешние секреты и доступы должны задаваться владельцем в защищённых настройках, не в чате.
+
+
+## Owner onboarding and visual refresh
+- Reserved owner email: `oxidesurvival1488228@gmail.com`.
+- Owner privileges are assigned only after Google reports the exact email as verified.
+- First verified owner OAuth sign-in routes to a protected creator welcome animation.
+- The account page shows Owner Control Center when THE_CREATOR is present.
+- Homepage hero lazy-loads ShaderGradient on React Three Fiber v9; the welcome scene uses Paper MeshGradient and LiquidMetal monogram shaders.
+- CSS liquid-glass surfaces remain the cross-browser, reduced-motion-safe baseline. The original dashersw/liquid-glass-js demo captures the whole page with html2canvas and maintains WebGL render loops; it was not mounted globally because that would add avoidable capture cost and lifecycle risk in this Next.js app.
+- OAuth secrets are not currently present in the Vercel project. Add them privately using `docs/OWNER_AUTO_ACCESS.md` before attempting owner login.
