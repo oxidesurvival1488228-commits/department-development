@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { OwnerArrival } from "@/components/owner-arrival";
 import { getCurrentUser } from "@/lib/auth";
