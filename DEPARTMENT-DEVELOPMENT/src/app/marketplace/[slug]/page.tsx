@@ -7,8 +7,8 @@ import { PurchaseButton } from "@/components/purchase-button";
 
 export const dynamic = "force-dynamic";
 
-export default async function ProductPage({params}:{params:Promise<{slug:string}>}) {
-  const {slug}=await params;
+export default async function ProductPage({params,searchParams}:{params:Promise<{slug:string}>;searchParams:Promise<{ref?:string}>}) {
+  const [{slug},{ref}]=await Promise.all([params,searchParams]);
   const product=await prisma.product.findFirst({
     where:{slug,status:"PUBLISHED"},
     include:{
@@ -33,7 +33,7 @@ export default async function ProductPage({params}:{params:Promise<{slug:string}
         <p className="muted small">Автор: {product.seller.displayName||product.seller.username}</p>
         <div className="detail-price">{price}</div>
         <div className="notice"><ShieldCheck size={18}/> Заказ фиксирует цену и товар. Оплата пока не подключена.</div>
-        {ownProduct?<div className="notice">Это ваш товар. Заказать собственную публикацию нельзя.</div>:user?<PurchaseButton productId={product.id}/>:<Link className="button" href="/account">Войти, чтобы оформить заказ</Link>}
+        {ownProduct?<div className="notice">Это ваш товар. Заказать собственную публикацию нельзя.</div>:user?<PurchaseButton productId={product.id} referralCode={ref}/>:<Link className="button" href="/account">Войти, чтобы оформить заказ</Link>}
         <p className="muted small">Не производите оплату вне платформы. Заказ не означает списание средств.</p>
       </div>
     </div>
