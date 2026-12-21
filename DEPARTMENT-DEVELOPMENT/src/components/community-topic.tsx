@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
 type Author = { username: string; displayName?: string | null };
@@ -14,15 +14,15 @@ export function CommunityTopic({ id }: { id: string }) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function refresh() {
+  const refresh = useCallback(async () => {
     const response = await fetch(`/api/community/topics/${encodeURIComponent(id)}/posts`, { cache: "no-store" });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Не удалось загрузить обсуждение.");
     setTopic(data.topic);
     setPosts(data.posts);
-  }
+  }, [id]);
 
-  useEffect(() => { void refresh().catch((error) => setMessage(error instanceof Error ? error.message : "Ошибка загрузки.")); }, [id]);
+  useEffect(() => { void refresh().catch((error) => setMessage(error instanceof Error ? error.message : "Ошибка загрузки.")); }, [refresh]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
