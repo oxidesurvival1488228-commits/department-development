@@ -48,7 +48,8 @@ export async function POST(request: NextRequest) {
   const additionalPrefixCodes = Array.isArray(data.additionalPrefixCodes) ? data.additionalPrefixCodes.filter((value): value is string => typeof value === "string") : [];
   if (title.length < 3 || title.length > 100 || description.length < 20 || description.length > 10000 ||
       !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 90 ||
-      !/^\d{1,12}$/.test(priceKopecks) || BigInt(priceKopecks) <= 0n) {
+      !/^\d{1,12}$/.test(priceKopecks) || BigInt(priceKopecks) <= 0n ||
+      !primaryPrefixCode || additionalPrefixCodes.length > 5 || additionalPrefixCodes.includes(primaryPrefixCode) || new Set(additionalPrefixCodes).size !== additionalPrefixCodes.length) {
     return NextResponse.json({ error: "Проверьте название, описание, адрес и цену товара." }, { status: 400 });
   }
 
