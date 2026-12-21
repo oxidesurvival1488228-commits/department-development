@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
   try { body = await request.json(); } catch {
     return NextResponse.json({ error: "Некорректный запрос." }, { status: 400 });
   }
-  const data = body as Record<string, unknown>;
+  if (!body || typeof body !== "object" || Array.isArray(body)) {\n    return NextResponse.json({ error: "Некорректный запрос." }, { status: 400 });\n  }\n  const data = body as Record<string, unknown>;
   const identifier = typeof data.identifier === "string" ? data.identifier.trim() : "";
   const password = typeof data.password === "string" ? data.password : "";
   if (!identifier || !password || identifier.length > 254 || password.length > 128) {
