@@ -56,3 +56,14 @@
 - Kept a Content Security Policy out of this pass because the app uses shader/WebGL assets and inline framework resources; a restrictive policy must be introduced with browser-level validation rather than guessed.
 - Latest CI run for commit `53854922b2c70b9d73e360b52777503d52c38c60` completed successfully across Prisma validation, TypeScript, tests, and build. The security-header change is a newer commit and must pass its own CI before it is treated as verified.
 - The separate Vercel V1 Preview deployment is READY; deployment access protection may still require an authorized Vercel session.
+
+
+## Visual redesign pass — 2026-12-21
+
+- Reworked the shared visual system with a dark premium palette, clearer contrast, glass surfaces, responsive spacing, card states, and motion.
+- Reorganized the global navigation around the four primary destinations; secondary modules are grouped under “Ещё”.
+- Added a Paper Design LiquidMetal brand mark to the global header.
+- Enhanced the ShaderGradient hero scene with staged floating code/tool/product fragments and a reduced-motion preference for the shader.
+- Added client-side search and category filtering to the forum topic list.
+- These changes are committed on `feature/department-v1-liquid-glass`; production has not been changed.
+- Preview build and CI are pending verification. This pass does not complete all planned forum capabilities (reactions, subscriptions, notifications, reports, advanced moderation) or turn every content-first module into a fully operational service.
