@@ -1,6 +1,8 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
 import type { LedgerCurrency,LedgerDirection } from "@prisma/client";
+import { signedAmount } from "@/lib/ledger-math";
+export { signedAmount } from "@/lib/ledger-math";
 
 export type LedgerEntry={id:string;accountId:string;currency:LedgerCurrency;amountMinor:bigint;direction:LedgerDirection;reference:string;idempotencyKey:string;createdAt:Date};
 export function signedAmount(e:Pick<LedgerEntry,"amountMinor"|"direction">){
