@@ -13,20 +13,17 @@ export async function GET(_request: NextRequest, { params }: Context) {
   const topic = await prisma.forumTopic.findUnique({
     where: { id },
     select: {
-      id: true, title: true, body: true, pinned: true, createdAt: true,
+      id: true, authorId: true, title: true, body: true, pinned: true, createdAt: true,
       category: { select: { name: true, slug: true } },
       posts: { orderBy: { createdAt: "asc" }, take: 200, select: { id: true, authorId: true, body: true, createdAt: true } },
     },
   });
   if (!topic) return NextResponse.json({ error: "Тема не найдена." }, { status: 404 });
-  const ids = [...new Set([...(topic.posts.map((post) => post.authorId))])];
-  const [topicAuthor, authors] = await Promise.all([
-    prisma.user.findUnique({ where: { id: (await prisma.forumTopic.findUnique({ where: { id }, select: { authorId: true } }))!.authorId }, select: { id: true, username: true, displayName: true } }),
-    prisma.user.findMany({ where: { id: { in: ids } }, select: { id: true, username: true, displayName: true } }),
-  ]);
+  const ids = [...new Set([topic.authorId, ...topic.posts.map((post) => post.authorId)])];
+  const authors = await prisma.user.findMany({ where: { id: { in: ids } }, select: { id: true, username: true, displayName: true } });
   const authorMap = new Map(authors.map((author) => [author.id, author]));
   return NextResponse.json({
-    topic: { id: topic.id, title: topic.title, body: topic.body, pinned: topic.pinned, createdAt: topic.createdAt, category: topic.category, author: topicAuthor ? { username: topicAuthor.username, displayName: topicAuthor.displayName } : { username: "unknown", displayName: "Участник" } },
+    topic: { id: topic.id, title: topic.title, body: topic.body, pinned: topic.pinned, createdAt: topic.createdAt, category: topic.category, author: authorMap.get(topic.authorId) ? { username: authorMap.get(topic.authorId)!.username, displayName: authorMap.get(topic.authorId)!.displayName } : { username: "unknown", displayName: "Участник" } },
     posts: topic.posts.map((post) => ({ id: post.id, body: post.body, createdAt: post.createdAt, author: authorMap.get(post.authorId) ?? { username: "unknown", displayName: "Участник" } })),
   }, { headers: { "Cache-Control": "no-store" } });
 }
