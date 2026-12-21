@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, CalendarDays, Code2, FlaskConical, Gift, Image, Megaphone, Newspaper, ShieldCheck, Sparkles, Store, WalletCards, Wrench } from "lucide-react";
+import { ArrowUpRight, BookOpen, CalendarDays, Code2, FlaskConical, Gift, Image, Megaphone, Newspaper, ShieldCheck, Sparkles, WalletCards, Wrench } from "lucide-react";
 
 const catalog = {
  events: {eyebrow:"COMMUNITY / EVENTS",title:"Встречаемся, чтобы создавать.",lead:"События DEPARTMENT — место для релизов, открытых обсуждений, разборов проектов и совместных активностей.",icon:CalendarDays,features:[["Календарь сообщества","Анонсы встреч, презентаций и тематических недель публикуются в одном расписании."],["Демо-дни","Авторы смогут показывать проекты, получать обратную связь и находить участников."],["Предложения событий","Предложите тему, формат или совместную активность через центр поддержки."]],steps:["Предложите формат и тему.","Команда согласует описание и дату.","После публикации появится страница события и инструкция участия."],cta:"Предложить событие",href:"/support",state:"Приём предложений открыт"},
