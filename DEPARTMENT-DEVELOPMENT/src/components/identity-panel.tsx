@@ -66,6 +66,8 @@ export function IdentityPanel({ initialUser = null }: { initialUser?: { username
       <button type="button" className={mode==="login"?"filter-chip active":"filter-chip"} onClick={()=>{setMode("login");setMessage("");}}>Войти</button>
       <button type="button" className={mode==="register"?"filter-chip active":"filter-chip"} onClick={()=>{setMode("register");setMessage("");}}>Создать аккаунт</button>
     </div>
+    <a className="button button-ghost google-auth-button" href="/api/auth/google/start" aria-label="Продолжить с Google"><span aria-hidden="true" className="google-g-mark">G</span> Продолжить с Google</a>
+    <div className="auth-divider"><span>или через email</span></div>
     <form onSubmit={submit} className="identity-form">
       {mode==="register" ? <>
         <label>Логин<input name="username" minLength={3} maxLength={24} pattern="[A-Za-z0-9_]+" autoComplete="username" required /></label>
