@@ -3,10 +3,11 @@ import { IdentityPanel } from "@/components/identity-panel";
 import { getCurrentUser } from "@/lib/auth";
 import { OrderHistory } from "@/components/order-history";
 import { ProfileEditor } from "@/components/profile-editor";
-import { ArrowUpRight, BriefcaseBusiness, LifeBuoy, MessageSquare, Package, Settings2, ShoppingBag, Wallet } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, LifeBuoy, MessageSquare, Package, ShoppingBag, Wallet } from "lucide-react";
 
 export const dynamic = "force-dynamic";
-const roleNames: Record<string, string> = { THE_CREATOR: "Создатель", OWNER: "Владелец", DEPARTMENT_ADMIN: "Администратор", MODERATOR: "Модератор", DEVELOPER: "Разработчик", CREATOR: "Автор", PARTNER: "Партнёр", MEMBER: "Участник" };\nconst shortcuts = [
+const roleNames: Record<string, string> = { THE_CREATOR: "Создатель", OWNER: "Владелец", DEPARTMENT_ADMIN: "Администратор", MODERATOR: "Модератор", DEVELOPER: "Разработчик", CREATOR: "Автор", PARTNER: "Партнёр", MEMBER: "Участник" };
+const shortcuts = [
   {title:"Маркетплейс",description:"Покупки и цифровые продукты",href:"/marketplace",icon:ShoppingBag},
   {title:"Мои заказы",description:"История покупок и лицензии",href:"/account#orders",icon:Package},
   {title:"Кошелёк",description:"Баланс и журнал операций",href:"/wallet",icon:Wallet},
