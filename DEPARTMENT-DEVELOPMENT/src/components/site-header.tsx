@@ -1,7 +1,7 @@
 'use client';
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, X, ShoppingBag, ChevronDown } from "lucide-react";
+import { Menu, X, ShoppingBag, ChevronDown, UserPlus } from "lucide-react";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { DepartmentMetalMark } from "@/components/department-metal-mark";
 
@@ -45,6 +45,7 @@ export function SiteHeader() {
         <div className="nav-actions">
           <ThemeSwitcher />
           <Link href="/account" className="nav-login">Войти</Link>
+          <Link href="/account?mode=register" className="button button-sm nav-register"><UserPlus size={15}/> Регистрация</Link>
           <Link href="/marketplace" className="button button-sm"><ShoppingBag size={15}/> Каталог</Link>
         </div>
         <button className="mobile-menu" aria-label={open ? "Закрыть меню" : "Открыть меню"} aria-expanded={open} onClick={() => setOpen(!open)}>
