@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Некорректный запрос." }, { status: 400 });
   }
 
-  const data = body as Record<string, unknown>;
+  if (!body || typeof body !== "object" || Array.isArray(body)) {\n    return NextResponse.json({ error: "Некорректный запрос." }, { status: 400 });\n  }\n  const data = body as Record<string, unknown>;
   const username = typeof data.username === "string" ? data.username.trim() : "";
   const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
 
