@@ -11,7 +11,8 @@ export async function POST(request:NextRequest,{params}:{params:Promise<{id:stri
  const {id}=await params;
  let body:unknown;
  try{body=await request.json();}catch{return NextResponse.json({error:"Некорректный запрос."},{status:400});}
- const action=(body as {action?:unknown})?.action;
+ if(!body||typeof body!=="object"||Array.isArray(body))return NextResponse.json({error:"Некорректный запрос."},{status:400});
+ const action=(body as {action?:unknown}).action;
  if(action!=="publish"&&action!=="reject")return NextResponse.json({error:"Неизвестное действие."},{status:400});
  const result=await prisma.$transaction(async tx=>{
   const product=await tx.product.findUnique({where:{id},select:{id:true,status:true}});
