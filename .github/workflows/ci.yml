@@ -11,6 +11,10 @@ on:
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
+concurrency:
+  group: department-development-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
