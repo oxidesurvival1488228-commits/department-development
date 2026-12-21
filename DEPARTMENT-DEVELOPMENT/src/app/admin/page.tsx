@@ -1,4 +1,5 @@
 import { OverviewPanel } from "@/components/overview-panel";
+import { ProductModeration } from "@/components/product-moderation";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Панель управления DEPARTMENT" };
@@ -9,5 +10,6 @@ export default function AdminPage() {
     <h1>Панель управления</h1>
     <p className="muted">Операционные показатели платформы. Данные доступны только авторизованным администраторам.</p>
     <OverviewPanel endpoint="/api/admin/overview" title="ADMIN / LIVE METRICS" />
+    <ProductModeration />
   </div>;
 }
