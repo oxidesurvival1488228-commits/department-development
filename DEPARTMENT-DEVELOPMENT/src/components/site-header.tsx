@@ -1,7 +1,7 @@
 'use client';
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, X, ShoppingBag } from "lucide-react";
+import { Menu, X, ShoppingBag, ChevronDown } from "lucide-react";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 
 const links = [
@@ -9,8 +9,16 @@ const links = [
   ["Форум", "/community"],
   ["Партнёрам", "/partners"],
   ["Работа", "/jobs"],
-  ["Авторам", "/creator"],
-  ["Экосистема", "/modules"],
+];
+const moreLinks = [
+  ["Авторам и студиям", "/creator"],
+  ["Модули экосистемы", "/modules"],
+  ["Обмен", "/exchange"],
+  ["Академия", "/academy"],
+  ["Мероприятия", "/events"],
+  ["Галерея проектов", "/showcase"],
+  ["Новости", "/news"],
+  ["Поддержка", "/support"],
 ];
 
 export function SiteHeader() {
@@ -18,7 +26,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container nav-wrap">
-        <Link href="/" className="brand" onClick={() => setOpen(false)}>
+        <Link href="/" className="brand" onClick={() => setOpen(false)} aria-label="DEPARTMENT — главная">
           <span className="brand-symbol">D</span>
           <span>DEPARTMENT<small>DEVELOPMENT</small></span>
         </Link>
@@ -26,10 +34,16 @@ export function SiteHeader() {
           {links.map(([label, href]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
           ))}
+          <details className="nav-more">
+            <summary>Ещё <ChevronDown size={13}/></summary>
+            <div className="nav-more-menu">
+              {moreLinks.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
+            </div>
+          </details>
         </nav>
         <div className="nav-actions">
           <ThemeSwitcher />
-          <Link href="/account" className="nav-login">Аккаунт</Link>
+          <Link href="/account" className="nav-login">Войти</Link>
           <Link href="/marketplace" className="button button-sm"><ShoppingBag size={15}/> Каталог</Link>
         </div>
         <button className="mobile-menu" aria-label={open ? "Закрыть меню" : "Открыть меню"} aria-expanded={open} onClick={() => setOpen(!open)}>
