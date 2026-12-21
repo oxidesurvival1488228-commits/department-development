@@ -12,21 +12,18 @@ export async function GET() {
   const [users, entries, grouped] = await Promise.all([
     prisma.user.findMany({ where: { status: "ACTIVE" }, select: { id: true, username: true, displayName: true, email: true }, orderBy: { createdAt: "desc" }, take: 200 }),
     prisma.ledgerEntry.findMany({ where: { currency: "DC" }, orderBy: { createdAt: "desc" }, take: 100 }),
+    prisma.ledgerEntry.groupBy({ by: ["accountId", "direction"], where: { currency: "DC" }, _sum: { amountMinor: true } }),
   ]);
   const totals = new Map<string, bigint>();
-  let issued = 0n;
-  for (const entry of entries) {
-    const signed = entry.direction === "CREDIT" ? entry.amountMinor : -entry.amountMinor;
-    totals.set(entry.accountId, (totals.get(entry.accountId) ?? 0n) + signed);
+  for (const group of grouped) {
+    const amount = group._sum.amountMinor ?? 0n;
+    totals.set(group.accountId, (totals.get(group.accountId) ?? 0n) + (group.direction === "CREDIT" ? amount : -amount));
   }
-  // Platform issued balance is computed from the complete ledger, not the recent activity window.
-  const allCredits = await prisma.ledgerEntry.aggregate({ where: { currency: "DC", direction: "CREDIT" }, _sum: { amountMinor: true } });
-  const allDebits = await prisma.ledgerEntry.aggregate({ where: { currency: "DC", direction: "DEBIT" }, _sum: { amountMinor: true } });
-  issued = (allCredits._sum.amountMinor ?? 0n) - (allDebits._sum.amountMinor ?? 0n);
+  const platformNet = grouped.reduce((sum, group) => sum + (group.direction === "CREDIT" ? 1n : -1n) * (group._sum.amountMinor ?? 0n), 0n);
   return NextResponse.json({
     users: users.map((u) => ({ ...u, balance: (totals.get(u.id) ?? 0n).toString() })),
     recent: entries.map((e) => ({ id: e.id, accountId: e.accountId, amount: e.amountMinor.toString(), direction: e.direction, reference: e.reference, createdAt: e.createdAt.toISOString() })),
-    platformNet: issued.toString(),
+    platformNet: platformNet.toString(),
   }, { headers: { "Cache-Control": "no-store" } });
 }
 
@@ -48,7 +45,7 @@ export async function POST(request: NextRequest) {
     const result = await prisma.$transaction(async (tx) => {
       const target = await tx.user.findFirst({
         where: { status: "ACTIVE", OR: [{ email: identifier.toLowerCase() }, { username: identifier }] },
-        select: { id: true, username: true, email: true },
+        select: { id: true, username: true },
       });
       if (!target) throw new Error("USER_NOT_FOUND");
       await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${target.id}))`;
