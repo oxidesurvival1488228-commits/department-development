@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Save, ImagePlus, UserRound, CheckCircle2 } from "lucide-react";
+import { Save, UserRound, CheckCircle2 } from "lucide-react";
 
 type Profile = { username: string; displayName: string; avatarUrl: string; bannerUrl: string; bio: string };
 
