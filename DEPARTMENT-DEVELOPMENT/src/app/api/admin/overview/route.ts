@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const access = await requireAnyRole(["THE_CREATOR", "OWNER", "DEPARTMENT_ADMIN"]);
+  const access = await requireAnyRole(["THE_CREATOR", "OWNER", "DEPARTMENT_ADMIN", "MODERATOR"]);
   if (!access.user) return NextResponse.json({ error: access.response?.error }, { status: access.response?.status ?? 403 });
 
   const [users, publishedProducts, pendingProducts, orders, openTickets, topics] = await Promise.all([
