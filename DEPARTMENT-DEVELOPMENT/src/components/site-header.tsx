@@ -28,6 +28,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="nav-actions">
+          <ThemeSwitcher />
           <Link href="/account" className="nav-login">Аккаунт</Link>
           <Link href="/marketplace" className="button button-sm"><ShoppingBag size={15}/> Каталог</Link>
         </div>
