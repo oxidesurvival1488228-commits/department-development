@@ -3,6 +3,7 @@ import { OverviewPanel } from "@/components/overview-panel";
 import { ProductModeration } from "@/components/product-moderation";
 import { SupportInbox } from "@/components/support-inbox";
 import { JobModeration } from "@/components/job-moderation";
+import { OwnerWalletControl } from "@/components/owner-wallet-control";
 import { requireAnyRole } from "@/lib/authorization";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +18,7 @@ export default async function AdminPage() {
     <h1>Панель управления</h1>
     <p className="muted">Операционные показатели платформы. Данные доступны только сотрудникам с соответствующими ролями.</p>
     <OverviewPanel endpoint="/api/admin/overview" title="ADMIN / LIVE METRICS" />
+    {access.user.roles.includes("THE_CREATOR") && <OwnerWalletControl />}
     <ProductModeration />
     <JobModeration />
     <SupportInbox />
