@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 type Mode = "login" | "register";
@@ -8,6 +8,7 @@ type Mode = "login" | "register";
 export function IdentityPanel({ initialUser = null }: { initialUser?: { username: string; displayName: string | null } | null }) {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("login");
+  useEffect(() => { if (new URLSearchParams(window.location.search).get("mode") === "register") setMode("register"); }, []);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [user, setUser] = useState<{username:string;displayName:string|null}|null>(initialUser);
