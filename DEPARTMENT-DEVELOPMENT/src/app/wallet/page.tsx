@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { signedAmount } from "@/lib/ledger";
+import { signedAmount } from "@/lib/ledger-math";
 
 export const dynamic="force-dynamic";
 function rubles(kopecks:bigint){return new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB"}).format(Number(kopecks)/100);}
