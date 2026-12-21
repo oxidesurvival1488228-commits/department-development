@@ -1,16 +1,12 @@
 'use client';
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import type { Product } from "@/lib/catalog";
-import { prefixGroups } from "@/lib/catalog";
 
 type ApiProduct = {id:string;slug:string;title:string;description:string;priceKopecks:string;prefixes:{code:string;label:string;group:string}[]};
 
-export function MarketplaceBrowser(){
- const searchParams=useSearchParams();
- const referralCode=searchParams.get("ref")||undefined;
+export function MarketplaceBrowser({referralCode}:{referralCode?:string}){
  const [query,setQuery]=useState("");
  const [prefix,setPrefix]=useState("Все направления");
  const [sort,setSort]=useState("popular");
