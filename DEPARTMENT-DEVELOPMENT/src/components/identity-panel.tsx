@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 
 type Mode = "login" | "register";
 
-export function IdentityPanel() {
+export function IdentityPanel({ initialUser = null }: { initialUser?: { username: string; displayName: string | null } | null }) {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("login");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [user, setUser] = useState<{username:string;displayName:string|null}|null>(null);
+  const [user, setUser] = useState<{username:string;displayName:string|null}|null>(initialUser);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
