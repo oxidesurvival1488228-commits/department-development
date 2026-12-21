@@ -1,0 +1,2 @@
+import { ShieldAlert } from "lucide-react";
+export default function AdminPage(){return <div className="container narrow-page"><div className="eyebrow">DEPARTMENT ADMIN PANEL</div><h1>Панель управления</h1><div className="notice warning"><ShieldAlert size={18}/> Доступ закрыт. Серверная авторизация и RBAC ещё не подключены. Этот экран не предоставляет административных полномочий.</div><p className="muted">Будущие разделы: пользователи, товары, заказы, модерация, поддержка, скидки, лицензии, аудит.</p></div>}

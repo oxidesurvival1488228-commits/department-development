@@ -1,0 +1,2 @@
+import { ShieldCheck } from "lucide-react";
+export default function OwnerPage(){return <div className="container narrow-page"><div className="eyebrow">THE CREATOR / OWNER CONTROL CENTER</div><h1>Контроль экосистемы.</h1><div className="notice warning"><ShieldCheck size={18}/> Защищённый контур владельца не активирован. До реализации серверных проверок и MFA все критические операции отключены.</div><p className="muted">Планируемые области: глобальные настройки, безопасность, роли и разрешения, финансы, комиссии, резервные копии, аудит и обслуживание.</p></div>}

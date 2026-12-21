@@ -1,0 +1,2 @@
+import { LifeBuoy } from "lucide-react";
+export default function SupportPage(){return <div className="container narrow-page"><div className="eyebrow">DEPARTMENT SUPPORT CENTER</div><h1>Чем помочь?</h1><p className="muted">Центр обращений с приватными тикетами, статусами и историей общения.</p><div className="notice"><LifeBuoy size={18}/> Для создания обращения необходимо войти в аккаунт. Авторизация пока не подключена.</div></div>}

@@ -1,0 +1,49 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") directUrl = env("DIRECT_URL") }
+enum UserStatus { ACTIVE SUSPENDED DELETED }
+enum ProductStatus { DRAFT PENDING_REVIEW PUBLISHED REJECTED ARCHIVED }
+enum OrderStatus { PENDING PAID PROCESSING COMPLETED CANCELLED REFUNDED }
+enum LedgerCurrency { RUB DC }
+enum LedgerDirection { CREDIT DEBIT }
+enum TicketStatus { OPEN IN_PROGRESS WAITING_FOR_USER RESOLVED CLOSED }
+model User {
+ id String @id @default(cuid())
+ username String @unique
+ displayName String?
+ email String? @unique
+ avatarUrl String?
+ bannerUrl String?
+ bio String?
+ status UserStatus @default(ACTIVE)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ products Product[]
+ orders Order[] @relation("BuyerOrders")
+ roles UserRole[]
+}
+model Role { id String @id @default(cuid()) code String @unique name String system Boolean @default(false) users UserRole[] permissions RolePermission[] }
+model Permission { id String @id @default(cuid()) code String @unique description String? roles RolePermission[] }
+model UserRole { userId String roleId String user User @relation(fields:[userId],references:[id],onDelete:Cascade) role Role @relation(fields:[roleId],references:[id],onDelete:Cascade) @@id([userId,roleId]) }
+model RolePermission { roleId String permissionId String role Role @relation(fields:[roleId],references:[id],onDelete:Cascade) permission Permission @relation(fields:[permissionId],references:[id],onDelete:Cascade) @@id([roleId,permissionId]) }
+model Prefix { id String @id @default(cuid()) code String @unique label String groupName String active Boolean @default(true) required Boolean @default(true) createdAt DateTime @default(now()) products ProductPrefix[] }
+model Product {
+ id String @id @default(cuid()) sellerId String seller User @relation(fields:[sellerId],references:[id])
+ title String slug String @unique description String priceKopecks BigInt status ProductStatus @default(DRAFT)
+ createdAt DateTime @default(now()) updatedAt DateTime @updatedAt prefixes ProductPrefix[] versions ProductVersion[] orderItems OrderItem[]
+}
+model ProductPrefix { productId String prefixId String primary Boolean @default(false) product Product @relation(fields:[productId],references:[id],onDelete:Cascade) prefix Prefix @relation(fields:[prefixId],references:[id]) @@id([productId,prefixId]) }
+model ProductVersion { id String @id @default(cuid()) productId String version String changelog String? fileKey String? createdAt DateTime @default(now()) product Product @relation(fields:[productId],references:[id],onDelete:Cascade) @@unique([productId,version]) }
+model Order { id String @id @default(cuid()) orderNumber String @unique buyerId String buyer User @relation("BuyerOrders",fields:[buyerId],references:[id]) status OrderStatus @default(PENDING) totalKopecks BigInt createdAt DateTime @default(now()) updatedAt DateTime @updatedAt items OrderItem[] }
+model OrderItem { id String @id @default(cuid()) orderId String productId String productTitle String unitPriceKopecks BigInt quantity Int order Order @relation(fields:[orderId],references:[id],onDelete:Cascade) product Product @relation(fields:[productId],references:[id]) }
+model License { id String @id @default(cuid()) orderItemId String userId String productId String licenseKeyHash String status String createdAt DateTime @default(now()) @@index([userId,productId]) }
+model LedgerEntry { id String @id @default(cuid()) accountId String currency LedgerCurrency amountMinor BigInt direction LedgerDirection reference String idempotencyKey String @unique createdAt DateTime @default(now()) @@index([accountId,currency,createdAt]) }
+model AuditLog { id String @id @default(cuid()) actorId String action String targetType String targetId String metadata Json createdAt DateTime @default(now()) @@index([actorId,createdAt]) }
+model ForumCategory { id String @id @default(cuid()) name String slug String @unique description String? sortOrder Int @default(0) active Boolean @default(true) topics ForumTopic[] }
+model ForumTopic { id String @id @default(cuid()) categoryId String authorId String title String body String pinned Boolean @default(false) createdAt DateTime @default(now()) category ForumCategory @relation(fields:[categoryId],references:[id]) posts ForumPost[] }
+model ForumPost { id String @id @default(cuid()) topicId String authorId String body String createdAt DateTime @default(now()) topic ForumTopic @relation(fields:[topicId],references:[id],onDelete:Cascade) }
+model SupportTicket { id String @id @default(cuid()) userId String subject String status TicketStatus @default(OPEN) createdAt DateTime @default(now()) messages SupportMessage[] }
+model SupportMessage { id String @id @default(cuid()) ticketId String authorId String body String private Boolean @default(true) createdAt DateTime @default(now()) ticket SupportTicket @relation(fields:[ticketId],references:[id],onDelete:Cascade) }
+model PartnerProfile { id String @id @default(cuid()) userId String @unique referralCode String @unique tier String @default("BRONZE") createdAt DateTime @default(now()) }
+model ReferralEvent { id String @id @default(cuid()) partnerId String eventType String referenceId String? createdAt DateTime @default(now()) @@index([partnerId,createdAt]) }
+model DiscountCode { id String @id @default(cuid()) code String @unique active Boolean @default(true) percentOff Int? amountOffKopecks BigInt? startsAt DateTime? endsAt DateTime? usageLimit Int? createdAt DateTime @default(now()) }
+model FeatureFlag { id String @id @default(cuid()) key String @unique enabled Boolean @default(false) updatedAt DateTime @updatedAt }

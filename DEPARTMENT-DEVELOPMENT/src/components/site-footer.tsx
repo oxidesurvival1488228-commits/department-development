@@ -1,0 +1,6 @@
+import Link from "next/link";
+export function SiteFooter(){return <footer className="footer"><div className="container footer-inner">
+ <Link href="/" className="brand"><span className="brand-symbol">D</span><span>DEPARTMENT<small>DEVELOPMENT</small></span></Link>
+ <div className="footer-links"><Link href="/marketplace">Маркетплейс</Link><Link href="/community">Сообщество</Link><Link href="/support">Поддержка</Link><Link href="/legal">Документы</Link></div>
+ <span className="copyright">© 2026 DEPARTMENT DEVELOPMENT</span>
+ </div></footer>}
