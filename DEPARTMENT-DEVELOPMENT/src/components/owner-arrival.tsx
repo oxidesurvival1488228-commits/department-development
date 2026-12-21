@@ -8,12 +8,14 @@ const ArrivalShader = dynamic(() => import("@/components/owner-arrival-shader"),
   loading: () => null,
 });
 
+const ArrivalMetalMark = dynamic(() => import("@/components/owner-metal-mark"), { ssr: false, loading: () => null });
+
 export function OwnerArrival({ displayName }: { displayName: string }) {
   return (
     <section className="owner-arrival">
       <ArrivalShader />
       <div className="owner-arrival-card">
-        <div className="owner-arrival-mark" aria-label="DEPARTMENT">D</div>
+        <div className="owner-arrival-mark" aria-label="DEPARTMENT"><span>D</span><div className="owner-metal-mark"><ArrivalMetalMark /></div></div>
         <div className="owner-arrival-kicker">IDENTITY VERIFIED · ROOT ACCESS GRANTED</div>
         <h1 className="owner-arrival-title">Добро пожаловать,<br/><em>Создатель.</em></h1>
         <p className="owner-arrival-copy">
