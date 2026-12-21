@@ -34,11 +34,10 @@ export async function POST(request:NextRequest){
  if(!target)return NextResponse.json({error:"Пользователь не найден."},{status:404});
  const role=await prisma.role.findUnique({where:{code:roleCode}});
  if(!role&&action==="revoke")return NextResponse.json({error:"Роль не назначена."},{status:404});
- const result=await prisma.$transaction(async tx=>{
-  let assignment;
+ await prisma.$transaction(async tx=>{
   if(action==="assign"){
    const ensured=role??await tx.role.create({data:{code:roleCode,name:roleCode.replaceAll("_"," "),system:true}});
-   assignment=await tx.userRole.upsert({
+   await tx.userRole.upsert({
     where:{userId_roleId:{userId,roleId:ensured.id}},
     update:{},create:{userId,roleId:ensured.id},
    });
@@ -54,7 +53,6 @@ export async function POST(request:NextRequest){
    targetId:userId,
    metadata:{roleCode},
   }});
-  return assignment??null;
  });
  return NextResponse.json({ok:true,userId,roleCode,action});
 }
