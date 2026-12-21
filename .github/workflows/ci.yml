@@ -1,0 +1,54 @@
+name: Verify DEPARTMENT DEVELOPMENT
+
+on:
+  push:
+    paths:
+      - "DEPARTMENT-DEVELOPMENT/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "DEPARTMENT-DEVELOPMENT/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: DEPARTMENT-DEVELOPMENT
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: DEPARTMENT-DEVELOPMENT/package-lock.json
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Validate Prisma schema
+        run: npx prisma validate
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/department_ci
+          DATABASE_URL_UNPOOLED: postgresql://ci:ci@localhost:5432/department_ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build application
+        run: npm run build
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/department_ci
+          DATABASE_URL_UNPOOLED: postgresql://ci:ci@localhost:5432/department_ci
