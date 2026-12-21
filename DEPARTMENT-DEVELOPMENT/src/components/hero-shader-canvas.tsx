@@ -15,18 +15,18 @@ export default function HeroShaderCanvas() {
         control="props"
         type="sphere"
         animate="on"
-        color1="#773BFF"
-        color2="#397CFF"
-        color3="#090A10"
-        uSpeed={0.12}
-        uStrength={2.1}
-        uDensity={1.25}
-        uFrequency={4.8}
-        cDistance={4.8}
+        color1="#BFC9D2"
+        color2="#087FA8"
+        color3="#05090D"
+        uSpeed={0.16}
+        uStrength={2.25}
+        uDensity={1.35}
+        uFrequency={5.2}
+        cDistance={4.5}
         cPolarAngle={92}
         cAzimuthAngle={270}
         grain="on"
-        brightness={1.15}
+        brightness={1.2}
         envPreset="city"
         enableTransition
       />
