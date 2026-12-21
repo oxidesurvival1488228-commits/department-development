@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import Link from "next/link";
 
 type Category = { id: string; name: string; slug: string };
 type Topic = {
@@ -63,7 +64,7 @@ export function CommunityBoard() {
       <div className="eyebrow">LATEST DISCUSSIONS</div>
       {topics.length ? topics.map(topic=><article className="topic-card" key={topic.id}>
         <div className="topic-card-meta"><span>{topic.category.name}</span><span>{new Date(topic.createdAt).toLocaleDateString("ru-RU")}</span></div>
-        <h3>{topic.pinned?"Закреплено · ":""}{topic.title}</h3>
+        <h3><Link href={`/community/${topic.id}`}>{topic.pinned?"Закреплено · ":""}{topic.title}</Link></h3>
         <p>{topic.body}</p>
         <div className="topic-card-meta"><span>{topic.author.displayName||topic.author.username}</span><span>{topic.replies} ответов</span></div>
       </article>) : <div className="notice">Пока нет обсуждений. Можно создать первую тему.</div>}
