@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Code2, Layers3, Users, ShieldCheck, Sparkles, Rocket, Zap } from "lucide-react";
+import { ArrowUpRight, Code2, Layers3, Users, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { prisma } from "@/lib/prisma";
 import { HeroStage } from "@/components/hero-stage";
