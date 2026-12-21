@@ -85,6 +85,9 @@ export async function getCurrentUser() {
     id: session.user.id,
     username: session.user.username,
     displayName: session.user.displayName,
+    avatarUrl: session.user.avatarUrl,
+    bannerUrl: session.user.bannerUrl,
+    bio: session.user.bio,
     email: session.user.email,
     roles: session.user.roles.map(({ role }) => role.code),
   };
