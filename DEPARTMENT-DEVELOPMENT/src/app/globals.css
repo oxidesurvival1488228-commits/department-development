@@ -368,3 +368,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 12% 0%,rgb
 .nav-more-menu a{padding:11px 12px;border-radius:9px;font-size:11px;color:#b9c9d8}
 .nav-more-menu a:hover{background:rgba(115,173,230,.12);color:#fff}
 @media(max-width:700px){.nav-more{display:block;border-bottom:1px solid var(--line)}.nav-more summary{padding:13px 4px}.nav-more-menu{position:static;width:100%;grid-template-columns:1fr 1fr;border:0;border-radius:0;background:transparent;box-shadow:none;padding:0 0 12px 12px;backdrop-filter:none}.nav-more-menu a{padding:10px 8px}}
+
+.department-metal-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;overflow:hidden;border-radius:12px;filter:drop-shadow(0 4px 14px rgba(94,177,235,.24))}
+.department-metal-mark canvas{display:block;max-width:100%;max-height:100%}
+@media(prefers-reduced-motion:reduce){.brand-symbol{animation:none}}
