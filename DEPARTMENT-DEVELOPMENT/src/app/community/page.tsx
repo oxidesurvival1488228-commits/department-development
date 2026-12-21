@@ -1,2 +1,15 @@
-import { MessageCircle, MessagesSquare, LifeBuoy } from "lucide-react";
-export default function CommunityPage(){return <div className="container page-shell"><div className="page-intro"><div className="eyebrow">DEPARTMENT COMMUNITY</div><h1>Сообщество,<br/><em>которое создаёт.</em></h1><p>Обсуждения, знания, поддержка и обмен опытом в одном пространстве.</p></div><div className="feature-grid">{[[MessagesSquare,"Форум","Категории, темы, ответы, реакции и упоминания."],[MessageCircle,"Обсуждения","Обмен опытом между участниками."],[LifeBuoy,"Центр поддержки","Приватные обращения и статусы заявок."]].map(([I,t,d])=><article className="feature-card" key={t as string}><I size={22}/><h3>{t as string}</h3><p>{d as string}</p></article>)}</div><div className="notice">Создание тем и обращений будет включено после настройки аккаунтов, БД и модерационных правил.</div></div>}
+import { CommunityBoard } from "@/components/community-board";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Сообщество DEPARTMENT" };
+
+export default function CommunityPage() {
+  return <div className="container page-shell">
+    <div className="page-intro">
+      <div className="eyebrow">DEPARTMENT COMMUNITY</div>
+      <h1>Сообщество,<br/><em>которое создаёт.</em></h1>
+      <p>Обсуждения, знания, поддержка и обмен опытом в одном пространстве.</p>
+    </div>
+    <CommunityBoard />
+  </div>;
+}
