@@ -73,7 +73,7 @@ export function IdentityPanel({ initialUser = null }: { initialUser?: { username
         <label>Логин<input name="username" minLength={3} maxLength={24} pattern="[A-Za-z0-9_]+" autoComplete="username" required /></label>
         <label>Email<input name="email" type="email" autoComplete="email" required /></label>
         <label>Отображаемое имя<input name="displayName" maxLength={60} autoComplete="name" /></label>
-      </> : <label>Email<input name="identifier" type="email" autoComplete="email" required placeholder="you@example.com" /></label>}
+      </> : <label>Email или логин<input name="identifier" type="text" autoComplete="username" required placeholder="username или you@example.com" /></label>}
       <label>Пароль<input name="password" type="password" minLength={12} maxLength={128} autoComplete={mode==="login"?"current-password":"new-password"} required /></label>
       {mode==="register" && <p className="muted small">Минимум 12 символов. Используйте уникальный пароль. Вход выполняется по email и паролю.</p>}
       <button className="button" type="submit" disabled={busy}>{busy?"Подождите…":mode==="login"?"Войти в DEPARTMENT":"Создать аккаунт"}</button>
