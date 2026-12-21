@@ -1,2 +1,15 @@
-import { LockKeyhole } from "lucide-react";
-export default function AccountPage(){return <div className="container narrow-page"><div className="eyebrow">DEPARTMENT IDENTITY</div><h1>Ваше пространство.</h1><p className="muted">Личный кабинет появится после подключения системы аутентификации и базы данных.</p><div className="notice"><LockKeyhole size={18}/> Вход пока не подключён. Не вводите пароли на демонстрационных страницах.</div></div>}
+import { IdentityPanel } from "@/components/identity-panel";
+import { getCurrentUser } from "@/lib/auth";
+
+export const dynamic = "force-dynamic";
+
+export default async function AccountPage() {
+  const user = await getCurrentUser();
+  return <div className="container narrow-page">
+    <div className="eyebrow">DEPARTMENT IDENTITY</div>
+    <h1>Ваше пространство.</h1>
+    <p className="muted">Единый аккаунт для модулей DEPARTMENT DEVELOPMENT.</p>
+    <IdentityPanel initialUser={user ? { username: user.username, displayName: user.displayName } : null} />
+    {user && <p className="small muted">Роли аккаунта: {user.roles.join(", ") || "MEMBER"}</p>}
+  </div>;
+}
