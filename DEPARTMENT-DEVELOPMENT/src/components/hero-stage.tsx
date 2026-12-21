@@ -8,11 +8,11 @@ const ShaderCanvas = dynamic(() => import("@/components/hero-shader-canvas"), {
 });
 
 const fragments = [
-  { mark: "</>", label: "DEVELOPMENT", className: "fragment-code" },
-  { mark: "{ }", label: "API / SYSTEMS", className: "fragment-api" },
-  { mark: "⌘", label: "CREATOR TOOLS", className: "fragment-tools" },
-  { mark: "◈", label: "DIGITAL PRODUCTS", className: "fragment-products" },
-  { mark: "01", label: "BUILD / SHIP", className: "fragment-build" },
+  { mark: "</>", label: "DEVELOPMENT / JSX", className: "fragment-code" },
+  { mark: "{ API }", label: "SYSTEMS / CONNECT", className: "fragment-api" },
+  { mark: "npm", label: "CREATOR TOOLCHAIN", className: "fragment-tools" },
+  { mark: "◈", label: "DIGITAL PRODUCT", className: "fragment-products" },
+  { mark: "git", label: "COMMIT / DEPLOY", className: "fragment-build" },
 ];
 
 export function HeroStage() {
