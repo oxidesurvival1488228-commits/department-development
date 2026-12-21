@@ -39,6 +39,7 @@ export async function POST(request: NextRequest) {
   try { body = await request.json(); } catch {
     return NextResponse.json({ error: "Некорректный запрос." }, { status: 400 });
   }
+  const referralCode = typeof (body as { referralCode?: unknown })?.referralCode === "string" ? (body as { referralCode: string }).referralCode.trim().toUpperCase() : "";
   const items = (body as { items?: unknown })?.items;
   if (!Array.isArray(items) || items.length < 1 || items.length > 20) {
     return NextResponse.json({ error: "В заказе должно быть от 1 до 20 позиций." }, { status: 400 });
@@ -71,6 +72,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Нельзя оформить заказ на собственный товар." }, { status: 400 });
   }
 
+  const partner = referralCode ? await prisma.partnerProfile.findUnique({ where: { referralCode } }) : null;
+  if (referralCode && !partner) return NextResponse.json({ error: "Партнёрский код не найден." }, { status: 400 });
+  if (partner?.userId === user.id) return NextResponse.json({ error: "Нельзя использовать собственный партнёрский код." }, { status: 400 });
+
   const total = products.reduce((sum, product) => sum + product.priceKopecks * BigInt(quantities.get(product.id)!), 0n);
   if (total <= 0n || total > 100000000000000n) {
     return NextResponse.json({ error: "Недопустимая сумма заказа." }, { status: 400 });
@@ -95,6 +100,9 @@ export async function POST(request: NextRequest) {
       },
       select: { id: true, orderNumber: true, status: true, totalKopecks: true, createdAt: true },
     });
+    if (partner) {
+      await tx.referralEvent.create({ data: { partnerId: partner.id, eventType: "ORDER_CREATED", referenceId: created.id } });
+    }
     await tx.auditLog.create({
       data: {
         actorId: user.id,
