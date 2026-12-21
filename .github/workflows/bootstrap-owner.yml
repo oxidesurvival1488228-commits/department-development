@@ -1,0 +1,50 @@
+name: Bootstrap THE CREATOR owner
+
+on:
+  workflow_dispatch:
+    inputs:
+      owner_email:
+        description: "Email of the already registered owner account"
+        required: true
+        type: string
+      confirm:
+        description: "Type CREATE_OWNER to assign the protected owner role"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap:
+    if: ${{ inputs.confirm == 'CREATE_OWNER' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: DEPARTMENT-DEVELOPMENT
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Generate Prisma Client
+        run: npx prisma generate
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+
+      - name: Assign THE_CREATOR exactly once
+        run: node scripts/bootstrap-owner.mjs
+        env:
+          OWNER_EMAIL: ${{ inputs.owner_email }}
+          BOOTSTRAP_CONFIRM: ${{ inputs.confirm }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
