@@ -26,3 +26,5 @@
 @media(max-width:760px){.community-board{grid-template-columns:1fr}}
 
 .overview-panel{margin-top:30px}.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}.overview-metric{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:12px}.overview-metric span{font-size:10px;color:var(--muted)}.overview-metric strong{font-size:28px;letter-spacing:-.04em}.overview-panel h2{font-size:16px}.overview-panel .feature-card p{min-height:0}
+
+.order-history{margin-top:34px}.order-history h2{font-size:19px;margin:10px 0 16px}.order-card{padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:12px 0}.order-card-head,.order-item,.order-card-total{display:flex;justify-content:space-between;gap:14px;align-items:center}.order-card-head{font-size:11px;margin-bottom:14px}.order-card-head span{color:var(--muted)}.order-item{font-size:11px;padding:8px 0;color:var(--muted)}.order-card-total{border-top:1px solid var(--line);margin-top:9px;padding-top:12px;font-size:12px}.order-card-total span{color:var(--muted)}
