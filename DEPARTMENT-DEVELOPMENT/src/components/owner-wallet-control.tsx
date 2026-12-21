@@ -16,6 +16,7 @@ export function OwnerWalletControl() {
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [requestKey, setRequestKey] = useState("");
 
   const load = useCallback(async () => {
     const response = await fetch("/api/admin/wallet", { cache: "no-store" });
@@ -29,15 +30,17 @@ export function OwnerWalletControl() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true); setMessage("");
+    const key = requestKey || crypto.randomUUID();
+    setRequestKey(key);
     try {
       const response = await fetch("/api/admin/wallet", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ identifier, amount, direction, reason }),
+        body: JSON.stringify({ identifier, amount, direction, reason, idempotencyKey: key }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Операция не выполнена.");
       setMessage("Готово: @" + result.username + " — баланс " + result.balance + " D-C.");
-      setAmount(""); setReason("");
+      setAmount(""); setReason(""); setRequestKey("");
       await load();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Ошибка операции.");
