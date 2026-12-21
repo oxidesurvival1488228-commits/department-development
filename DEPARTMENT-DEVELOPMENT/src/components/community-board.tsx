@@ -35,9 +35,10 @@ export function CommunityBoard() {
   useEffect(()=>{ void refresh(); },[refresh]);
 
   const visibleTopics = topics.filter(topic => {
-    const matchesQuery = !query.trim() || `${topic.title} ${topic.body} ${topic.author.displayName || topic.author.username}`.toLocaleLowerCase("ru").includes(query.trim().toLocaleLowerCase("ru"));
-    const matchesCategory = filterCategory === "ALL" || topic.category.name === filterCategory;
-    return matchesQuery && matchesCategory;
+    const normalizedQuery = query.trim().toLocaleLowerCase("ru");
+    const searchable = `${topic.title} ${topic.body} ${topic.author.displayName || topic.author.username}`.toLocaleLowerCase("ru");
+    return (!normalizedQuery || searchable.includes(normalizedQuery)) &&
+      (filterCategory === "ALL" || topic.category.name === filterCategory);
   });
 
   async function submit(event:FormEvent<HTMLFormElement>) {
@@ -49,7 +50,7 @@ export function CommunityBoard() {
       });
       const data=await response.json();
       if(!response.ok){setMessage(data.error||"Не удалось создать тему.");return;}
-      setTitle("");setBody("");setMessage("Тема опубликована.");await refresh();
+      setTitle("");setBody("");setMessage("Тема отправлена.");await refresh();
     } catch { setMessage("Сервис временно недоступен."); }
     finally { setBusy(false); }
   }
@@ -69,13 +70,22 @@ export function CommunityBoard() {
       <p className="small muted">Для публикации необходим вход в аккаунт.</p>
     </section>
     <div className="community-topics">
-      <div className="eyebrow">LATEST DISCUSSIONS</div>
-      {topics.length ? topics.map(topic=><article className="topic-card" key={topic.id}>
+      <div className="community-topic-tools">
+        <div><div className="eyebrow">LATEST DISCUSSIONS</div><h2>Обсуждения сообщества</h2></div>
+        <div className="community-filters">
+          <input aria-label="Поиск по темам" placeholder="Найти обсуждение…" value={query} onChange={e=>setQuery(e.target.value)} />
+          <select aria-label="Фильтр по категории" value={filterCategory} onChange={e=>setFilterCategory(e.target.value)}>
+            <option value="ALL">Все категории</option>
+            {categories.map(category=><option key={category.id} value={category.name}>{category.name}</option>)}
+          </select>
+        </div>
+      </div>
+      {visibleTopics.length ? visibleTopics.map(topic=><article className="topic-card" key={topic.id}>
         <div className="topic-card-meta"><span>{topic.category.name}</span><span>{new Date(topic.createdAt).toLocaleDateString("ru-RU")}</span></div>
         <h3><Link href={`/community/${topic.id}`}>{topic.pinned?"Закреплено · ":""}{topic.title}</Link></h3>
         <p>{topic.body}</p>
         <div className="topic-card-meta"><span>{topic.author.displayName||topic.author.username}</span><span>{topic.replies} ответов</span></div>
-      </article>) : <div className="notice">{topics.length ? "По вашему запросу ничего не найдено. Измените поисковую фразу или категорию." : "Пока нет обсуждений. Можно создать первую тему."}</div> }
+      </article>) : <div className="notice">{topics.length ? "По вашему запросу ничего не найдено. Измените поисковую фразу или категорию." : "Пока нет обсуждений. Можно создать первую тему."}</div>}
     </div>
   </div>;
 }
