@@ -2,11 +2,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X, ShoppingBag } from "lucide-react";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 
 const links = [
   ["Маркетплейс", "/marketplace"],
   ["Форум", "/community"],
   ["Партнёрам", "/partners"],
+  ["Работа", "/jobs"],
   ["Авторам", "/creator"],
   ["Экосистема", "/modules"],
 ];
