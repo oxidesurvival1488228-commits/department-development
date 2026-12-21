@@ -59,12 +59,25 @@ model User {
   bannerUrl   String?
   bio         String?
   status      UserStatus @default(ACTIVE)
+  passwordHash String?
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
 
   products Product[]
   orders   Order[]    @relation("BuyerOrders")
   roles    UserRole[]
+  sessions Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
 }
 
 model Role {
