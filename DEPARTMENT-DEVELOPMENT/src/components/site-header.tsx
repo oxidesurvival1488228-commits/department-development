@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X, ShoppingBag, ChevronDown } from "lucide-react";
 import { ThemeSwitcher } from "@/components/theme-switcher";
+import { DepartmentMetalMark } from "@/components/department-metal-mark";
 
 const links = [
   ["Маркетплейс", "/marketplace"],
@@ -27,7 +28,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container nav-wrap">
         <Link href="/" className="brand" onClick={() => setOpen(false)} aria-label="DEPARTMENT — главная">
-          <span className="brand-symbol">D</span>
+          <DepartmentMetalMark size={38} />
           <span>DEPARTMENT<small>DEVELOPMENT</small></span>
         </Link>
         <nav aria-label="Основная навигация" className={open ? "nav-links open" : "nav-links"}>
