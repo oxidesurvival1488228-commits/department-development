@@ -7,7 +7,7 @@ import { createSession } from "@/lib/auth";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const DESIGNATED_OWNER_EMAIL = "oxidesurvival1488228@gmail.com";
+const DESIGNATED_OWNER_EMAIL = process.env.DEPARTMENT_OWNER_EMAIL?.trim().toLowerCase();
 const OWNER_LOCK_ID = 731904221;
 
 type GoogleProfile = { sub: string; email: string; email_verified: boolean; name?: string; picture?: string };
@@ -42,7 +42,7 @@ async function ensureOwnerRole(userId: string) {
         action: "owner.google_identity_verified",
         targetType: "User",
         targetId: userId,
-        metadata: { role: "THE_CREATOR", email: DESIGNATED_OWNER_EMAIL, provider: "google" },
+        metadata: { role: "THE_CREATOR", email: DESIGNATED_OWNER_EMAIL ?? null, provider: "google" },
       },
     });
     return { ok: true, firstAssignment: true };
@@ -109,7 +109,7 @@ export async function GET(request: NextRequest) {
     }
     if (!user || user.status !== "ACTIVE") return fail(request, "account_unavailable");
 
-    const isDesignatedOwner = normalizedEmail === DESIGNATED_OWNER_EMAIL;
+    const isDesignatedOwner = Boolean(DESIGNATED_OWNER_EMAIL && normalizedEmail === DESIGNATED_OWNER_EMAIL);
     let firstOwnerLogin = false;
     if (isDesignatedOwner) {
       const ownerResult = await ensureOwnerRole(user.id);
