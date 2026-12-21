@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X, ShoppingBag, ChevronDown } from "lucide-react";
-const links=[["Маркетплейс","/marketplace"],["Сообщество","/community"],["Авторам","/creator"],["Партнёрам","/partners"]];
+const links=[["Маркетплейс","/marketplace"],["Сообщество","/community"],["Авторам","/creator"],["Партнёрам","/partners"],["Кошелёк","/wallet"]];
 export function SiteHeader(){
  const [open,setOpen]=useState(false);
  return <header className="site-header"><div className="container nav-wrap">
