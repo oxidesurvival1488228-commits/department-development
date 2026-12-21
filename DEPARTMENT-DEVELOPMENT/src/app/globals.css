@@ -123,3 +123,13 @@ input:focus,textarea:focus,select:focus{border-color:rgba(151,119,255,.8)!import
 @keyframes owner-orbit{to{transform:rotateX(68deg) rotateZ(360deg)}}
 @media(max-width:620px){.owner-arrival{min-height:calc(100svh - 70px)}.owner-arrival-card{border-radius:24px}.owner-arrival-actions{flex-direction:column}.owner-arrival-actions .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.owner-arrival:before,.owner-arrival:after,.owner-arrival-card,.owner-arrival-mark,.owner-arrival-mark:before,.owner-arrival-mark:after{animation:none!important}}
+
+/* GPU hero layer and liquid metal finishing */
+.hero-art{isolation:isolate}
+.hero-shader-stage{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:50%;opacity:.86;mask-image:radial-gradient(ellipse at center,#000 34%,transparent 76%)}
+.hero-shader-stage canvas{width:100%!important;height:100%!important}
+.hero-core{z-index:2;border:1px solid rgba(231,225,255,.62);background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(110,86,182,.2) 22%,rgba(8,10,20,.86) 66%,rgba(69,115,205,.32));box-shadow:0 0 110px rgba(110,76,255,.48),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -22px 42px rgba(38,36,88,.58)}
+.hero-core span{background:linear-gradient(145deg,#fff 0%,#8c9ab8 16%,#fff 28%,#b9a6ff 46%,#556a9e 63%,#f5f7ff 82%,#8198ce 100%);background-size:260% 260%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 16px rgba(198,183,255,.72));animation:metal-flow 7s ease-in-out infinite}
+.owner-arrival-shader{position:absolute;inset:0;z-index:-2;opacity:.7;pointer-events:none}
+.owner-arrival-shader canvas{width:100%!important;height:100%!important}
+@media(max-width:620px){.hero-shader-stage{inset:0 -10%}.hero-art{overflow:hidden}}
