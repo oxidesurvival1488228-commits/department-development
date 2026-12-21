@@ -51,25 +51,28 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const product = await prisma.product.create({
-      data: {
-        sellerId: user.id,
-        title,
-        slug,
-        description,
-        priceKopecks: BigInt(priceKopecks),
-        status: "PENDING_REVIEW",
-      },
-      select: { id: true, slug: true, title: true, status: true },
-    });
-    await prisma.auditLog.create({
-      data: {
-        actorId: user.id,
-        action: "marketplace.product.submitted",
-        targetType: "Product",
-        targetId: product.id,
-        metadata: { status: product.status },
-      },
+    const product = await prisma.$transaction(async (tx) => {
+      const created = await tx.product.create({
+        data: {
+          sellerId: user.id,
+          title,
+          slug,
+          description,
+          priceKopecks: BigInt(priceKopecks),
+          status: "PENDING_REVIEW",
+        },
+        select: { id: true, slug: true, title: true, status: true },
+      });
+      await tx.auditLog.create({
+        data: {
+          actorId: user.id,
+          action: "marketplace.product.submitted",
+          targetType: "Product",
+          targetId: created.id,
+          metadata: { status: created.status },
+        },
+      });
+      return created;
     });
     return NextResponse.json({ product }, { status: 201 });
   } catch (error) {
