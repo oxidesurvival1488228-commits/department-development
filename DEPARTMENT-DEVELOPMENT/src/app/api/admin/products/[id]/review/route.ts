@@ -23,7 +23,7 @@ export async function POST(request:NextRequest,{params}:{params:Promise<{id:stri
    select:{id:true,title:true,status:true},
   });
   await tx.auditLog.create({
-   data:{actorId:access.user!.id,action:`marketplace.product.${action}d`,targetType:"Product",targetId:id,metadata:{previousStatus:product.status,newStatus:updated.status}},
+   data:{actorId:access.user!.id,action:action==="publish"?"marketplace.product.published":"marketplace.product.rejected",targetType:"Product",targetId:id,metadata:{previousStatus:product.status,newStatus:updated.status}},
   });
   return {kind:"updated" as const,product:updated};
  });
