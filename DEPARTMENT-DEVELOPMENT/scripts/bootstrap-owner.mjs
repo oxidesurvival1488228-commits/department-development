@@ -21,12 +21,12 @@ async function main() {
       create: { code: "THE_CREATOR", name: "THE CREATOR", system: true },
     });
 
-    const existing = await tx.userRole.findFirst({
+    const existing = await tx.userRole.findMany({
       where: { roleId: role.id },
       select: { userId: true },
     });
-    if (existing && existing.userId !== user.id) {
-      throw new Error("THE_CREATOR is already assigned. Refusing to replace the owner.");
+    if (existing.some((assignment) => assignment.userId !== user.id)) {
+      throw new Error("THE_CREATOR is already assigned to another account. Refusing to replace the owner.");
     }
 
     await tx.userRole.upsert({
