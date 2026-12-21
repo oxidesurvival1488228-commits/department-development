@@ -44,11 +44,17 @@ export async function POST(request: NextRequest) {
   const description = typeof data.description === "string" ? data.description.trim() : "";
   const slug = typeof data.slug === "string" ? data.slug.trim().toLowerCase() : "";
   const priceKopecks = typeof data.priceKopecks === "string" ? data.priceKopecks : "";
+  const primaryPrefixCode = typeof data.primaryPrefixCode === "string" ? data.primaryPrefixCode : "";
+  const additionalPrefixCodes = Array.isArray(data.additionalPrefixCodes) ? data.additionalPrefixCodes.filter((value): value is string => typeof value === "string") : [];
   if (title.length < 3 || title.length > 100 || description.length < 20 || description.length > 10000 ||
       !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 90 ||
       !/^\d{1,12}$/.test(priceKopecks) || BigInt(priceKopecks) <= 0n) {
     return NextResponse.json({ error: "Проверьте название, описание, адрес и цену товара." }, { status: 400 });
   }
+
+  const requestedCodes = [primaryPrefixCode, ...additionalPrefixCodes];
+  const prefixes = await prisma.prefix.findMany({ where: { code: { in: requestedCodes }, active: true } });
+  if (prefixes.length !== requestedCodes.length) return NextResponse.json({ error: "Выберите действующие префиксы каталога." }, { status: 400 });
 
   try {
     const product = await prisma.$transaction(async (tx) => {
@@ -60,6 +66,7 @@ export async function POST(request: NextRequest) {
           description,
           priceKopecks: BigInt(priceKopecks),
           status: "PENDING_REVIEW",
+          prefixes: { create: prefixes.map((prefix) => ({ prefixId: prefix.id, primary: prefix.code === primaryPrefixCode })) },
         },
         select: { id: true, slug: true, title: true, status: true },
       });
