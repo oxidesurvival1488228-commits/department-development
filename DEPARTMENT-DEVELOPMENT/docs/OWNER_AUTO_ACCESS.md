@@ -23,11 +23,11 @@ Save changes, then redeploy the Preview branch. If Vercel assigns a different st
 1. Open the V1 Preview.
 2. Go to `/account`.
 3. Press **Продолжить с Google**.
-4. Select `oxidesurvival1488228@gmail.com`.
+4. Select the Google account whose address is stored in the Vercel-only `DEPARTMENT_OWNER_EMAIL` variable.
 5. On successful verified sign-in, the server creates/links your account, serializes the first-owner assignment, grants `THE_CREATOR`, records the audit event and opens `/owner-welcome`.
 6. Press **Открыть Owner Control Center** to enter `/admin`.
 
-The same verified Google account can be used if you already created a password-based account with this email; the callback links by exact verified email. Password-only registration for this reserved address is blocked.
+If that Google identity already has a password-based account, the callback links it by exact verified email. Password-only registration for the reserved owner address is blocked. The welcome animation automatically redirects to `/admin` after a few seconds; the button opens it immediately.
 
 ## Safety
 - The owner grant is not performed by client JavaScript or by a user-editable email field.
