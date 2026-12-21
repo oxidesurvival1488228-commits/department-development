@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-export function PurchaseButton({ productId, referralCode }: { productId: string; referralCode?: string }) {
+export function PurchaseButton({ productId }: { productId: string; referralCode?: string }) {
   const router = useRouter();
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
