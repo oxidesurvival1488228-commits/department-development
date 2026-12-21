@@ -29,7 +29,8 @@ async function ensureOwnerRole(userId: string) {
       where: { roleId: role.id },
       select: { userId: true },
     });
-    if (currentOwner && currentOwner.userId !== userId) return false;
+    if (currentOwner && currentOwner.userId !== userId) return { ok: false, firstAssignment: false };
+    if (currentOwner?.userId === userId) return { ok: true, firstAssignment: false };
     await tx.userRole.upsert({
       where: { userId_roleId: { userId, roleId: role.id } },
       update: {},
@@ -44,7 +45,7 @@ async function ensureOwnerRole(userId: string) {
         metadata: { role: "THE_CREATOR", email: DESIGNATED_OWNER_EMAIL, provider: "google" },
       },
     });
-    return true;
+    return { ok: true, firstAssignment: true };
   }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
 }
 
@@ -109,13 +110,16 @@ export async function GET(request: NextRequest) {
     if (!user || user.status !== "ACTIVE") return fail(request, "account_unavailable");
 
     const isDesignatedOwner = normalizedEmail === DESIGNATED_OWNER_EMAIL;
+    let firstOwnerLogin = false;
     if (isDesignatedOwner) {
-      const promoted = await ensureOwnerRole(user.id);
-      if (!promoted) return fail(request, "owner_already_assigned");
+      const ownerResult = await ensureOwnerRole(user.id);
+      if (!ownerResult.ok) return fail(request, "owner_already_assigned");
+      firstOwnerLogin = ownerResult.firstAssignment;
     }
 
     await createSession(user.id);
-    const response = NextResponse.redirect(new URL(isDesignatedOwner ? "/owner-welcome" : "/account?google=connected", request.url));
+    const destination = firstOwnerLogin ? "/owner-welcome" : isDesignatedOwner ? "/admin" : "/account?google=connected";
+    const response = NextResponse.redirect(new URL(destination, request.url));
     response.cookies.delete("dd_google_state");
     return response;
   } catch {
