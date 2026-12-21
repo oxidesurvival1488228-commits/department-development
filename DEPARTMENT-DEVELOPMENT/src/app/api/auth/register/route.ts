@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { createSession, hashPassword } from "@/lib/auth";
+import { enforceRateLimit, requestIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,6 +28,9 @@ export async function POST(request: NextRequest) {
   if (password.length < 12 || password.length > 128) {
     return NextResponse.json({ error: "Пароль должен содержать от 12 до 128 символов." }, { status: 400 });
   }
+
+  const allowed = await enforceRateLimit([`register:ip:${requestIp(request)}`], 5, 60);
+  if (!allowed) return NextResponse.json({ error: "Слишком много регистраций с этого адреса. Попробуйте позже." }, { status: 429 });
 
   try {
     const passwordHash = await hashPassword(password);
