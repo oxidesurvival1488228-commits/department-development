@@ -1,6 +1,6 @@
 "use client";
 
-import {FormEvent,useEffect,useState} from "react";
+import {FormEvent,useCallback,useEffect,useState} from "react";
 type Prefix={code:string;label:string;group:string;required:boolean};
 type Product={id:string;title:string;slug:string;status:string;description:string;priceKopecks:string;createdAt:string;prefixes:{code:string;label:string;primary:boolean}[];versions:number;orderItems:number};
 const statusLabels:Record<string,string>={DRAFT:"Черновик",PENDING_REVIEW:"На модерации",PUBLISHED:"Опубликован",REJECTED:"Отклонён",ARCHIVED:"Архив"};
@@ -21,14 +21,14 @@ export function CreatorStudio(){
  const [additional,setAdditional]=useState<string[]>([]);
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState("");
- async function refresh(){
+ const refresh=useCallback(async ()=>{
   const [p,items]=await Promise.all([fetch("/api/marketplace/prefixes",{cache:"no-store"}),fetch("/api/creator/products",{cache:"no-store",credentials:"same-origin"})]);
   const pd=await p.json();const id=await items.json();
   if(!p.ok||!items.ok)throw new Error(id.error||pd.error||"Не удалось загрузить студию.");
   setPrefixes(pd.prefixes);setProducts(id.products);
   if(!primary&&pd.prefixes[0])setPrimary(pd.prefixes[0].code);
- }
- useEffect(()=>{void refresh().catch(e=>setMessage(e instanceof Error?e.message:"Ошибка загрузки."));},[]);
+ },[primary]);
+ useEffect(()=>{void refresh().catch(e=>setMessage(e instanceof Error?e.message:"Ошибка загрузки."));},[refresh]);
  function updateTitle(value:string){setTitle(value);if(!slug)setSlug(value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));}
  async function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault();const priceKopecks=toKopecks(price);
