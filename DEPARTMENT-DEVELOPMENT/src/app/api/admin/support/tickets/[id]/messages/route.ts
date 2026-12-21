@@ -1,4 +1,5 @@
 import { NextRequest,NextResponse } from "next/server";
+import type { TicketStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAnyRole } from "@/lib/authorization";
 import { enforceRateLimit } from "@/lib/rate-limit";
@@ -22,7 +23,7 @@ export async function POST(request:NextRequest,{params}:{params:Promise<{id:stri
   const ticket=await tx.supportTicket.findUnique({where:{id}});
   if(!ticket)return null;
   const created=await tx.supportMessage.create({data:{ticketId:id,authorId:access.user!.id,body:message,private:false}});
-  const updated=await tx.supportTicket.update({where:{id},data:{status:status?String(status):"WAITING_FOR_USER"}});
+  const updated=await tx.supportTicket.update({where:{id},data:{status:status?(status as TicketStatus):"WAITING_FOR_USER"}});
   await tx.auditLog.create({data:{actorId:access.user!.id,action:"support.ticket.staff_replied",targetType:"SupportTicket",targetId:id,metadata:{status:updated.status,messageId:created.id}}});
   return {ticket:updated,message:created};
  });
