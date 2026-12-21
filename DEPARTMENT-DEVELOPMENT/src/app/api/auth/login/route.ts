@@ -23,6 +23,7 @@ export async function POST(request: NextRequest) {
   if (!allowed) return NextResponse.json({ error: "Слишком много попыток. Повторите позже." }, { status: 429 });
 
   const user = await prisma.user.findFirst({
+    include: { roles: { include: { role: true } } },
     where: {
       OR: [
         { username: identifier },
@@ -36,7 +37,9 @@ export async function POST(request: NextRequest) {
   }
 
   await createSession(user.id);
+  const isCreator = user.roles.some(({ role }) => role.code === "THE_CREATOR");
   return NextResponse.json({
     user: { id: user.id, username: user.username, displayName: user.displayName },
+    isCreator,
   });
 }
