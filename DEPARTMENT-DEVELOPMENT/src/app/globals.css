@@ -380,3 +380,5 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 12% 0%,rgb
 .community-filters input:focus,.community-filters select:focus{border-color:#73bfff;box-shadow:0 0 0 3px rgba(76,160,245,.12)}
 .community-filters option{background:var(--surface);color:var(--text)}
 @media(max-width:700px){.community-filters{grid-template-columns:1fr}.community-topic-tools h2{font-size:19px}}
+
+@media(max-width:700px){.nav-actions .theme-switch{display:block}.nav-actions .nav-login{display:none}.nav-actions{margin-right:10px}}
