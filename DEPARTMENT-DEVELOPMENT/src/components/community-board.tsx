@@ -15,6 +15,8 @@ export function CommunityBoard() {
   const [title,setTitle] = useState("");
   const [body,setBody] = useState("");
   const [categoryId,setCategoryId] = useState("");
+  const [query,setQuery] = useState("");
+  const [filterCategory,setFilterCategory] = useState("ALL");
   const [message,setMessage] = useState("");
   const [busy,setBusy] = useState(false);
 
@@ -31,6 +33,12 @@ export function CommunityBoard() {
     }
   }, [categoryId]);
   useEffect(()=>{ void refresh(); },[refresh]);
+
+  const visibleTopics = topics.filter(topic => {
+    const matchesQuery = !query.trim() || `${topic.title} ${topic.body} ${topic.author.displayName || topic.author.username}`.toLocaleLowerCase("ru").includes(query.trim().toLocaleLowerCase("ru"));
+    const matchesCategory = filterCategory === "ALL" || topic.category.name === filterCategory;
+    return matchesQuery && matchesCategory;
+  });
 
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage("");
@@ -67,7 +75,7 @@ export function CommunityBoard() {
         <h3><Link href={`/community/${topic.id}`}>{topic.pinned?"Закреплено · ":""}{topic.title}</Link></h3>
         <p>{topic.body}</p>
         <div className="topic-card-meta"><span>{topic.author.displayName||topic.author.username}</span><span>{topic.replies} ответов</span></div>
-      </article>) : <div className="notice">Пока нет обсуждений. Можно создать первую тему.</div>}
+      </article>) : <div className="notice">{topics.length ? "По вашему запросу ничего не найдено. Измените поисковую фразу или категорию." : "Пока нет обсуждений. Можно создать первую тему."}</div> }
     </div>
   </div>;
 }
