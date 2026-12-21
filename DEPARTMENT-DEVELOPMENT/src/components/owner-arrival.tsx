@@ -16,7 +16,7 @@ export function OwnerArrival({ displayName }: { displayName: string }) {
       <ArrivalShader />
       <div className="owner-arrival-card">
         <div className="owner-arrival-mark" aria-label="DEPARTMENT"><span>D</span><div className="owner-metal-mark"><ArrivalMetalMark /></div></div>
-        <div className="owner-arrival-kicker">IDENTITY VERIFIED · ROOT ACCESS GRANTED</div>
+        <div className="owner-arrival-kicker">OWNER IDENTITY VERIFIED · THE CREATOR ACTIVE</div>
         <h1 className="owner-arrival-title">Добро пожаловать,<br/><em>Создатель.</em></h1>
         <p className="owner-arrival-copy">
           {displayName}, DEPARTMENT распознал вашу подтверждённую личность.
