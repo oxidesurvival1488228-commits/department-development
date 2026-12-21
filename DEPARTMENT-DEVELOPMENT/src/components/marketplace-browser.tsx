@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import type { Product } from "@/lib/catalog";
@@ -8,6 +9,8 @@ import { prefixGroups } from "@/lib/catalog";
 type ApiProduct = {id:string;slug:string;title:string;description:string;priceKopecks:string;prefixes:{code:string;label:string;group:string}[]};
 
 export function MarketplaceBrowser(){
+ const searchParams=useSearchParams();
+ const referralCode=searchParams.get("ref")||undefined;
  const [query,setQuery]=useState("");
  const [prefix,setPrefix]=useState("Все направления");
  const [sort,setSort]=useState("popular");
@@ -38,6 +41,6 @@ export function MarketplaceBrowser(){
   <label className="sort-box"><SlidersHorizontal size={16}/><select value={sort} onChange={e=>setSort(e.target.value)}><option value="popular">Сначала новые</option><option value="price-low">Сначала дешевле</option><option value="price-high">Сначала дороже</option></select></label></div>
   <div className="filter-row">{availableGroups.map(g=><button key={g} className={prefix===g?"filter-chip active":"filter-chip"} onClick={()=>setPrefix(g)}>{g}</button>)}</div>
   <div className="results-line"><span>Найдено: {filtered.length}</span><span>Публикации проходят модерацию</span></div>
-  {loading?<div className="notice">Загружаем каталог…</div>:error?<div className="notice warning">{error}</div>:filtered.length?<div className="product-grid">{filtered.map(p=><ProductCard key={p.id} product={p}/>)}</div>:<div className="empty-state"><h3>Пока нет опубликованных товаров</h3><p>Каталог показывает только товары, прошедшие модерацию. Демонстрационные карточки не выдаются за реальные предложения.</p><button className="button button-ghost" onClick={()=>{setQuery("");setPrefix("Все направления")}}>Сбросить фильтры</button></div>}
+  {loading?<div className="notice">Загружаем каталог…</div>:error?<div className="notice warning">{error}</div>:filtered.length?<div className="product-grid">{filtered.map(p=><ProductCard key={p.id} product={p} referralCode={referralCode}/>)}</div>:<div className="empty-state"><h3>Пока нет опубликованных товаров</h3><p>Каталог показывает только товары, прошедшие модерацию. Демонстрационные карточки не выдаются за реальные предложения.</p><button className="button button-ghost" onClick={()=>{setQuery("");setPrefix("Все направления")}}>Сбросить фильтры</button></div>}
  </section>
 }
