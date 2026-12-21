@@ -601,3 +601,9 @@ hr{border-color:var(--line)}
 .account-role-list{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px}.account-role-label{font-size:8px;letter-spacing:.14em;color:var(--muted);margin-right:3px}.account-role-badge{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-size:9px;font-weight:750;letter-spacing:.04em}.role-the-creator,.role-owner{border-color:#c9a45c88;background:#c9a45c1c;color:#d8b66e}.role-department-admin,.role-moderator{border-color:#78a7e288;background:#78a7e21c;color:#86b7f0}
 
 .forum-role{display:inline-flex;vertical-align:middle;margin-left:6px;padding:3px 7px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:8px;font-weight:750;letter-spacing:.03em;line-height:1.2}.forum-role-the-creator,.forum-role-owner{border-color:#c9a45c88;background:#c9a45c1c;color:#d8b66e}.forum-role-department-admin,.forum-role-moderator{border-color:#78a7e288;background:#78a7e21c;color:#86b7f0}.xf-thread-avatar{overflow:hidden}.xf-thread-avatar img{width:100%;height:100%;object-fit:cover}
+
+
+/* Fix: keep the mega menu fixed to the viewport, not the filtered sticky header. */
+.spatial-header{backdrop-filter:none;-webkit-backdrop-filter:none}
+.spatial-menu-backdrop{position:fixed;inset:82px 0 0;z-index:79}
+@media(max-width:760px){.spatial-menu-backdrop{inset:68px 0 0}}
