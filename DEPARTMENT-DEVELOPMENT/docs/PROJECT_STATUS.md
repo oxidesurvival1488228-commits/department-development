@@ -35,3 +35,17 @@
 - Homepage hero lazy-loads ShaderGradient on React Three Fiber v9; the welcome scene uses Paper MeshGradient and LiquidMetal monogram shaders.
 - CSS liquid-glass surfaces remain the cross-browser, reduced-motion-safe baseline. The original dashersw/liquid-glass-js demo captures the whole page with html2canvas and maintains WebGL render loops; it was not mounted globally because that would add avoidable capture cost and lifecycle risk in this Next.js app.
 - Google OAuth client credentials are not currently present in the Vercel project. Add them privately using `docs/OWNER_AUTO_ACCESS.md` before attempting owner login.
+
+## V1 content and owner-finance pass (2026-12-21)
+
+- Account UI now presents email + password only; Google OAuth is optional dormant code and is not required for sign-in.
+- Creator role bootstrap is documented through the protected GitHub Actions workflow. The designated email is configured in Vercel as a sensitive environment variable; the role is not granted from a client-submitted email.
+- Partner landing page now explains referral profile creation, attribution, program workflow, anti-abuse rules, and the current limitation that real commissions await a verified payment flow.
+- The module directory now links to dedicated pages for Academy, Labs, Free Zone, Events, Showcase, News, Gallery, Bug Bounty, API, Exchange, Custom Development, and Promotion Center.
+- Global footer includes creator contact channels: VK @leaders and Discord username kirill23092014.
+- Owner D-C control supports credit/debit by account email or username, immutable ledger entries, audit records, insufficient-balance checks, account-level transaction locking, and client/server idempotency keys.
+- Member wallet totals now aggregate the full ledger; the activity list remains capped to the latest 100 entries.
+- `/owner` now enforces THE_CREATOR at the page boundary and exposes owner wallet controls.
+- Vercel Preview build for commit `3ff382604941bd82d026f23c510334204bdd6186` completed READY; CI run `50818045309` completed successfully. A later Preview build is running for the final idempotency and lint cleanup commit.
+- New module information pages are content-complete but do not imply unavailable integrations: API keys, event registration, file uploads, live news CMS, external payouts, and D-C cash exchange remain unconnected until their respective services and workflows are implemented.
+- Production domain and the legacy Vercel project remain untouched.
