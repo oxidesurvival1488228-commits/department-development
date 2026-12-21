@@ -39,7 +39,8 @@ export function IdentityPanel({ initialUser = null }: { initialUser?: { username
       }
       setUser(result.user);
       setMessage(mode === "login" ? "Вы вошли в аккаунт." : "Аккаунт создан.");
-      router.refresh();
+      if (mode === "login" && result.isCreator) router.push("/owner-welcome");
+      else router.refresh();
     } catch {
       setMessage("Сервис временно недоступен. Попробуйте позже.");
     } finally {
