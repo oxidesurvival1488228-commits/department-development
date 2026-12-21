@@ -2,6 +2,7 @@ import Link from "next/link";
 import { IdentityPanel } from "@/components/identity-panel";
 import { getCurrentUser } from "@/lib/auth";
 import { OrderHistory } from "@/components/order-history";
+import { ProfileEditor } from "@/components/profile-editor";
 import { ArrowUpRight, BriefcaseBusiness, LifeBuoy, MessageSquare, Package, Settings2, ShoppingBag, Wallet } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -23,8 +24,9 @@ export default async function AccountPage() {
     <p className="muted">Единая точка доступа к продуктам, сообществу и инструментам DEPARTMENT DEVELOPMENT.</p>
     <IdentityPanel initialUser={user ? { username: user.username, displayName: user.displayName } : null} />
     {user && <>
+      <ProfileEditor initialProfile={{ username: user.username, displayName: user.displayName || "", avatarUrl: user.avatarUrl || "", bannerUrl: user.bannerUrl || "", bio: user.bio || "" }} />
       <section className="account-profile-strip">
-        <div className="account-profile-mark">{(user.displayName || user.username).slice(0,1).toUpperCase()}</div>
+        <div className="account-profile-mark">{user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : (user.displayName || user.username).slice(0,1).toUpperCase()}</div>
         <div className="account-profile-data"><span className="eyebrow">SIGNED IN / ACTIVE IDENTITY</span><h2>{user.displayName || user.username}</h2><p>@{user.username} · {user.email || "Email не указан"}</p><small>Роли: {user.roles.join(", ") || "MEMBER"}</small></div>
         <span className="account-status"><i/> АКТИВЕН</span>
       </section>
